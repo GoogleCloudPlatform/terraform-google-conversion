@@ -143,6 +143,7 @@ func (c *ComputeNodeGroupCai2hclConverter) convertResourceData(asset caiasset.As
 	hclData["maintenance_window"] = flattenComputeNodeGroupMaintenanceWindow(res["maintenanceWindow"], d, config)
 	hclData["autoscaling_policy"] = flattenComputeNodeGroupAutoscalingPolicy(res["autoscalingPolicy"], d, config)
 	hclData["share_settings"] = flattenComputeNodeGroupShareSettings(res["shareSettings"], d, config)
+	hclData["maintenance_interval"] = flattenComputeNodeGroupMaintenanceInterval(res["maintenanceInterval"], d, config)
 	hclData["zone"] = flattenComputeNodeGroupZone(res["zone"], d, config)
 
 	ctyVal, err := utils.MapToCtyValWithSchema(hclData, c.schema)
@@ -316,6 +317,10 @@ func flattenComputeNodeGroupShareSettingsProjectMapProjectId(v interface{}, d *s
 	if transformed == "" {
 		return "unknown"
 	}
+	return v
+}
+
+func flattenComputeNodeGroupMaintenanceInterval(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return v
 }
 
