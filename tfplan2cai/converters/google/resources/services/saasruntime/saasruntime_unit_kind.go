@@ -136,6 +136,12 @@ func GetSaasRuntimeUnitKindApiObject(d tpgresource.TerraformResourceData, config
 	} else if v, ok := d.GetOkExists("dependencies"); !tpgresource.IsEmptyValue(reflect.ValueOf(dependenciesProp)) && (ok || !reflect.DeepEqual(v, dependenciesProp)) {
 		obj["dependencies"] = dependenciesProp
 	}
+	durationLimitsProp, err := expandSaasRuntimeUnitKindDurationLimits(d.Get("duration_limits"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("duration_limits"); !tpgresource.IsEmptyValue(reflect.ValueOf(durationLimitsProp)) && (ok || !reflect.DeepEqual(v, durationLimitsProp)) {
+		obj["durationLimits"] = durationLimitsProp
+	}
 	inputVariableMappingsProp, err := expandSaasRuntimeUnitKindInputVariableMappings(d.Get("input_variable_mappings"), d, config)
 	if err != nil {
 		return nil, err
@@ -362,6 +368,32 @@ func expandSaasRuntimeUnitKindDependenciesAlias(v interface{}, d tpgresource.Ter
 }
 
 func expandSaasRuntimeUnitKindDependenciesUnitKind(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandSaasRuntimeUnitKindDurationLimits(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedUnitOperationTimeout, err := expandSaasRuntimeUnitKindDurationLimitsUnitOperationTimeout(original["unit_operation_timeout"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedUnitOperationTimeout); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["unitOperationTimeout"] = transformedUnitOperationTimeout
+	}
+
+	return transformed, nil
+}
+
+func expandSaasRuntimeUnitKindDurationLimitsUnitOperationTimeout(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
