@@ -28,6 +28,9 @@ func TestAccComputeNodeGroup(t *testing.T) {
 			Name: "TestAccComputeNodeGroup_nodeGroupBasicExample",
 		},
 		{
+			Name: "TestAccComputeNodeGroup_nodeGroupMaintenanceIntervalExample",
+		},
+		{
 			Name: "TestAccComputeNodeGroup_nodeGroupAutoscalingPolicyExample",
 		},
 		{

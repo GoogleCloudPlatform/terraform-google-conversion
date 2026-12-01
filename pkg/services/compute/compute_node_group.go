@@ -142,6 +142,15 @@ than or equal to max-nodes. The default value is 0.`,
 				Optional:    true,
 				Description: `The initial number of nodes in the node group. One of 'initial_size' or 'autoscaling_policy' must be configured on resource creation.`,
 			},
+			"maintenance_interval": {
+				Type:         schema.TypeString,
+				Computed:     true,
+				Optional:     true,
+				ValidateFunc: verify.ValidateEnum([]string{"AS_NEEDED", "RECURRENT", ""}),
+				Description: `Specifies the frequency of planned maintenance events. Set to one of the following:
+  - AS_NEEDED: Hosts are eligible to receive infrastructure and hypervisor updates as they become available.
+  - RECURRENT: Hosts receive planned infrastructure and hypervisor updates on a periodic basis, but not more frequently than every 28 days. This minimizes the number of planned maintenance operations on individual hosts and reduces the frequency of disruptions, both live migrations and terminations, on individual VMs. Possible values: ["AS_NEEDED", "RECURRENT"]`,
+			},
 			"maintenance_policy": {
 				Type:        schema.TypeString,
 				Optional:    true,
