@@ -632,6 +632,8 @@ func flattenComputeResourcePolicyWorkloadPolicy(v interface{}, d *schema.Resourc
 		flattenComputeResourcePolicyWorkloadPolicyMaxTopologyDistance(original["maxTopologyDistance"], d, config)
 	transformed["accelerator_topology"] =
 		flattenComputeResourcePolicyWorkloadPolicyAcceleratorTopology(original["acceleratorTopology"], d, config)
+	transformed["accelerator_topology_mode"] =
+		flattenComputeResourcePolicyWorkloadPolicyAcceleratorTopologyMode(original["acceleratorTopologyMode"], d, config)
 	if tgcresource.AllValuesAreNil(transformed) {
 		return nil
 	}
@@ -653,6 +655,10 @@ func flattenComputeResourcePolicyWorkloadPolicyAcceleratorTopology(v interface{}
 	if strVal, ok := v.(string); ok && strVal == "" {
 		return nil
 	}
+	return v
+}
+
+func flattenComputeResourcePolicyWorkloadPolicyAcceleratorTopologyMode(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return v
 }
 
