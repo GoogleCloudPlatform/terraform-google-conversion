@@ -25,10 +25,6 @@ func TestAccComputeResourcePolicy(t *testing.T) {
 
 	tests := []test.TestCase{
 		{
-			Name: "TestAccComputeResourcePolicy_withTopologyMode",
-			Skip: "The test should not in GA provider",
-		},
-		{
 			Name: "TestAccComputeResourcePolicy_resourcePolicyBasicExample",
 		},
 		{
@@ -56,6 +52,9 @@ func TestAccComputeResourcePolicy(t *testing.T) {
 			Name: "TestAccComputeResourcePolicy_resourcePolicyWorkloadPolicyAcceleratorTopologyExample",
 		},
 		{
+			Name: "TestAccComputeResourcePolicy_resourcePolicyWorkloadPolicyAcceleratorTopologyModeExample",
+		},
+		{
 			Name: "TestAccComputeResourcePolicy_resourcePolicyWorkloadPolicyMaxTopologyDistanceExample",
 		},
 		{
@@ -66,6 +65,9 @@ func TestAccComputeResourcePolicy(t *testing.T) {
 		},
 		{
 			Name: "TestAccComputeResourcePolicy_guestFlushEmptyValue",
+		},
+		{
+			Name: "TestAccComputeResourcePolicy_withTopologyMode",
 		},
 	}
 
@@ -91,6 +93,7 @@ func TestAccComputeResourcePolicy(t *testing.T) {
 					"provider",
 					"region",
 					"timeouts",
+					"workload_policy.accelerator_topology_mode",
 				},
 				"google_compute_resource_policy",
 			)
