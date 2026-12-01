@@ -136,6 +136,12 @@ func GetSaasRuntimeRolloutKindApiObject(d tpgresource.TerraformResourceData, con
 	} else if v, ok := d.GetOkExists("unit_kind"); !tpgresource.IsEmptyValue(reflect.ValueOf(unitKindProp)) && (ok || !reflect.DeepEqual(v, unitKindProp)) {
 		obj["unitKind"] = unitKindProp
 	}
+	unitUpdatePacingProp, err := expandSaasRuntimeRolloutKindUnitUpdatePacing(d.Get("unit_update_pacing"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("unit_update_pacing"); !tpgresource.IsEmptyValue(reflect.ValueOf(unitUpdatePacingProp)) && (ok || !reflect.DeepEqual(v, unitUpdatePacingProp)) {
+		obj["unitUpdatePacing"] = unitUpdatePacingProp
+	}
 	updateUnitKindStrategyProp, err := expandSaasRuntimeRolloutKindUpdateUnitKindStrategy(d.Get("update_unit_kind_strategy"), d, config)
 	if err != nil {
 		return nil, err
@@ -204,6 +210,65 @@ func expandSaasRuntimeRolloutKindUnitFilter(v interface{}, d tpgresource.Terrafo
 }
 
 func expandSaasRuntimeRolloutKindUnitKind(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandSaasRuntimeRolloutKindUnitUpdatePacing(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedMaxConcurrentOperationsCount, err := expandSaasRuntimeRolloutKindUnitUpdatePacingMaxConcurrentOperationsCount(original["max_concurrent_operations_count"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedMaxConcurrentOperationsCount); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["maxConcurrentOperationsCount"] = transformedMaxConcurrentOperationsCount
+	}
+
+	transformedMaxConcurrentOperationsPercent, err := expandSaasRuntimeRolloutKindUnitUpdatePacingMaxConcurrentOperationsPercent(original["max_concurrent_operations_percent"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedMaxConcurrentOperationsPercent); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["maxConcurrentOperationsPercent"] = transformedMaxConcurrentOperationsPercent
+	}
+
+	return transformed, nil
+}
+
+func expandSaasRuntimeRolloutKindUnitUpdatePacingMaxConcurrentOperationsCount(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandSaasRuntimeRolloutKindUnitUpdatePacingMaxConcurrentOperationsPercent(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedValue, err := expandSaasRuntimeRolloutKindUnitUpdatePacingMaxConcurrentOperationsPercentValue(original["value"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedValue); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["value"] = transformedValue
+	}
+
+	return transformed, nil
+}
+
+func expandSaasRuntimeRolloutKindUnitUpdatePacingMaxConcurrentOperationsPercentValue(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
