@@ -199,6 +199,13 @@ func expandVertexAIFeaturestoreOnlineServingConfigScaling(v interface{}, d tpgre
 		transformed["maxNodeCount"] = transformedMaxNodeCount
 	}
 
+	transformedCpuUtilizationTarget, err := expandVertexAIFeaturestoreOnlineServingConfigScalingCpuUtilizationTarget(original["cpu_utilization_target"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedCpuUtilizationTarget); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["cpuUtilizationTarget"] = transformedCpuUtilizationTarget
+	}
+
 	return transformed, nil
 }
 
@@ -207,6 +214,10 @@ func expandVertexAIFeaturestoreOnlineServingConfigScalingMinNodeCount(v interfac
 }
 
 func expandVertexAIFeaturestoreOnlineServingConfigScalingMaxNodeCount(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandVertexAIFeaturestoreOnlineServingConfigScalingCpuUtilizationTarget(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
