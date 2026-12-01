@@ -28,6 +28,9 @@ func TestAccComputeSnapshot(t *testing.T) {
 			Name: "TestAccComputeSnapshot_snapshotBasicExample",
 		},
 		{
+			Name: "TestAccComputeSnapshot_snapshotBasic2Example",
+		},
+		{
 			Name: "TestAccComputeSnapshot_snapshotBasicSourceInstantSnapshotExample",
 		},
 		{
@@ -74,6 +77,7 @@ func TestAccComputeSnapshot(t *testing.T) {
 					"depends_on",
 					"dynamic",
 					"for_each",
+					"guest_flush",
 					"lifecycle",
 					"params",
 					"params.resource_manager_tags",
