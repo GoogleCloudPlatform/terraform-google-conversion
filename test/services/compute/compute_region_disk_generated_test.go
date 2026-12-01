@@ -95,6 +95,9 @@ func TestAccComputeRegionDisk(t *testing.T) {
 		{
 			Name: "TestAccComputeRegionDisk_fromImageKMSWithServiceAccount",
 		},
+		{
+			Name: "TestAccComputeRegionDisk_fromSnapshotKMS",
+		},
 	}
 
 	for _, tt := range tests {
@@ -124,6 +127,7 @@ func TestAccComputeRegionDisk(t *testing.T) {
 					"source_image_encryption_key",
 					"source_image_encryption_key.raw_key",
 					"source_image_encryption_key.rsa_encrypted_key",
+					"source_snapshot_encryption_key",
 					"timeouts",
 				},
 				"google_compute_region_disk",
