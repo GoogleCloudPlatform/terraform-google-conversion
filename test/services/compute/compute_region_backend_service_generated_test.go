@@ -43,6 +43,9 @@ func TestAccComputeRegionBackendService(t *testing.T) {
 			Name: "TestAccComputeRegionBackendService_regionBackendServiceBalancingModeExample",
 		},
 		{
+			Name: "TestAccComputeRegionBackendService_regionBackendServiceInFlightExample",
+		},
+		{
 			Name: "TestAccComputeRegionBackendService_regionBackendServiceConnectionTrackingExample",
 		},
 		{
