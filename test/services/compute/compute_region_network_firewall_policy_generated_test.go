@@ -57,6 +57,7 @@ func TestAccComputeRegionNetworkFirewallPolicy(t *testing.T) {
 					"dynamic",
 					"for_each",
 					"lifecycle",
+					"policy_source",
 					"policy_type",
 					"provider",
 					"region",

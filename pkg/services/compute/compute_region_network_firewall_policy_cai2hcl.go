@@ -139,6 +139,7 @@ func (c *ComputeRegionNetworkFirewallPolicyCai2hclConverter) convertResourceData
 	hclData["name"] = flattenComputeRegionNetworkFirewallPolicyName(res["name"], d, config)
 	hclData["description"] = flattenComputeRegionNetworkFirewallPolicyDescription(res["description"], d, config)
 	hclData["policy_type"] = flattenComputeRegionNetworkFirewallPolicyPolicyType(res["policyType"], d, config)
+	hclData["policy_source"] = flattenComputeRegionNetworkFirewallPolicyPolicySource(res["policySource"], d, config)
 
 	ctyVal, err := utils.MapToCtyValWithSchema(hclData, c.schema)
 	if err != nil {
@@ -172,5 +173,9 @@ func flattenComputeRegionNetworkFirewallPolicyDescription(v interface{}, d *sche
 }
 
 func flattenComputeRegionNetworkFirewallPolicyPolicyType(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
+}
+
+func flattenComputeRegionNetworkFirewallPolicyPolicySource(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return v
 }
