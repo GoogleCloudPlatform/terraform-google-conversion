@@ -1561,6 +1561,13 @@ func expandDialogflowConversationProfileSttConfig(v interface{}, d tpgresource.T
 		transformed["speechModelVariant"] = transformedSpeechModelVariant
 	}
 
+	transformedProfanityFilter, err := expandDialogflowConversationProfileSttConfigProfanityFilter(original["profanity_filter"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["profanityFilter"] = transformedProfanityFilter
+	}
+
 	transformedModel, err := expandDialogflowConversationProfileSttConfigModel(original["model"], d, config)
 	if err != nil {
 		return nil, err
@@ -1621,6 +1628,10 @@ func expandDialogflowConversationProfileSttConfig(v interface{}, d tpgresource.T
 }
 
 func expandDialogflowConversationProfileSttConfigSpeechModelVariant(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDialogflowConversationProfileSttConfigProfanityFilter(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
