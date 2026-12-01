@@ -32,6 +32,7 @@ func TestAccNetworkSecuritySecurityProfileGroup(t *testing.T) {
 		},
 		{
 			Name: "TestAccNetworkSecuritySecurityProfileGroup_networkSecuritySecurityProfileGroupWildfireExample",
+			Skip: "Multi-step update test fails due to CAI asset propagation lag between steps",
 		},
 		{
 			Name: "TestAccNetworkSecuritySecurityProfileGroups_update",

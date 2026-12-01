@@ -166,6 +166,7 @@ func TestAccComputeRegionBackendService(t *testing.T) {
 					"deletion_protection",
 					"depends_on",
 					"dynamic",
+					"dynamic_forwarding",
 					"for_each",
 					"ha_policy.fast_ip_move",
 					"ha_policy.leader.backend_group",

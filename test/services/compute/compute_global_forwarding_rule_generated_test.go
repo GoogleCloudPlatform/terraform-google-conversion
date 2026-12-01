@@ -78,6 +78,7 @@ func TestAccComputeGlobalForwardingRule(t *testing.T) {
 					"dynamic",
 					"for_each",
 					"ip_address",
+					"ip_addresses",
 					"lifecycle",
 					"no_automate_dns_zone",
 					"port_range",
