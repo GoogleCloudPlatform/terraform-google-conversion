@@ -166,6 +166,12 @@ func GetCESGuardrailApiObject(d tpgresource.TerraformResourceData, config *trans
 	} else if v, ok := d.GetOkExists("model_safety"); !tpgresource.IsEmptyValue(reflect.ValueOf(modelSafetyProp)) && (ok || !reflect.DeepEqual(v, modelSafetyProp)) {
 		obj["modelSafety"] = modelSafetyProp
 	}
+	supervisorProp, err := expandCESGuardrailSupervisor(d.Get("supervisor"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("supervisor"); !tpgresource.IsEmptyValue(reflect.ValueOf(supervisorProp)) && (ok || !reflect.DeepEqual(v, supervisorProp)) {
+		obj["supervisor"] = supervisorProp
+	}
 
 	return obj, nil
 }
@@ -1061,5 +1067,42 @@ func expandCESGuardrailModelSafetySafetySettingsCategory(v interface{}, d tpgres
 }
 
 func expandCESGuardrailModelSafetySafetySettingsThreshold(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandCESGuardrailSupervisor(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedDetectionMode, err := expandCESGuardrailSupervisorDetectionMode(original["detection_mode"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedDetectionMode); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["detectionMode"] = transformedDetectionMode
+	}
+
+	transformedType, err := expandCESGuardrailSupervisorType(original["type"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedType); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["type"] = transformedType
+	}
+
+	return transformed, nil
+}
+
+func expandCESGuardrailSupervisorDetectionMode(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandCESGuardrailSupervisorType(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
