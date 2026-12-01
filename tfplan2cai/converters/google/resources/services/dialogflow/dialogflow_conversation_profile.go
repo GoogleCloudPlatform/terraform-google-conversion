@@ -1596,6 +1596,13 @@ func expandDialogflowConversationProfileSttConfig(v interface{}, d tpgresource.T
 		transformed["languageCode"] = transformedLanguageCode
 	}
 
+	transformedAlternativeLanguageCodes, err := expandDialogflowConversationProfileSttConfigAlternativeLanguageCodes(original["alternative_language_codes"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAlternativeLanguageCodes); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["alternativeLanguageCodes"] = transformedAlternativeLanguageCodes
+	}
+
 	transformedEnableWordInfo, err := expandDialogflowConversationProfileSttConfigEnableWordInfo(original["enable_word_info"], d, config)
 	if err != nil {
 		return nil, err
@@ -1648,6 +1655,10 @@ func expandDialogflowConversationProfileSttConfigSampleRateHertz(v interface{}, 
 }
 
 func expandDialogflowConversationProfileSttConfigLanguageCode(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDialogflowConversationProfileSttConfigAlternativeLanguageCodes(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
