@@ -2130,6 +2130,13 @@ func expandCloudBuildTriggerBuildOptions(v interface{}, d tpgresource.TerraformR
 		transformed["machineType"] = transformedMachineType
 	}
 
+	transformedRankedMachineSeries, err := expandCloudBuildTriggerBuildOptionsRankedMachineSeries(original["ranked_machine_series"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRankedMachineSeries); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["rankedMachineSeries"] = transformedRankedMachineSeries
+	}
+
 	transformedDiskSizeGb, err := expandCloudBuildTriggerBuildOptionsDiskSizeGb(original["disk_size_gb"], d, config)
 	if err != nil {
 		return nil, err
@@ -2212,6 +2219,10 @@ func expandCloudBuildTriggerBuildOptionsRequestedVerifyOption(v interface{}, d t
 }
 
 func expandCloudBuildTriggerBuildOptionsMachineType(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandCloudBuildTriggerBuildOptionsRankedMachineSeries(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
