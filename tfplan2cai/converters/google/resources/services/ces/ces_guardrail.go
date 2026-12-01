@@ -638,6 +638,13 @@ func expandCESGuardrailContentFilter(v interface{}, d tpgresource.TerraformResou
 		transformed["bannedContentsInUserInput"] = transformedBannedContentsInUserInput
 	}
 
+	transformedSensitiveWordsExemptions, err := expandCESGuardrailContentFilterSensitiveWordsExemptions(original["sensitive_words_exemptions"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedSensitiveWordsExemptions); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["sensitiveWordsExemptions"] = transformedSensitiveWordsExemptions
+	}
+
 	transformedDisregardDiacritics, err := expandCESGuardrailContentFilterDisregardDiacritics(original["disregard_diacritics"], d, config)
 	if err != nil {
 		return nil, err
@@ -664,6 +671,10 @@ func expandCESGuardrailContentFilterBannedContentsInAgentResponse(v interface{},
 }
 
 func expandCESGuardrailContentFilterBannedContentsInUserInput(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandCESGuardrailContentFilterSensitiveWordsExemptions(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
