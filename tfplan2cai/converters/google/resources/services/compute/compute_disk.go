@@ -464,6 +464,24 @@ func GetComputeDiskApiObject(d tpgresource.TerraformResourceData, config *transp
 	} else if v, ok := d.GetOkExists("source_snapshot_encryption_key"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceSnapshotEncryptionKeyProp)) && (ok || !reflect.DeepEqual(v, sourceSnapshotEncryptionKeyProp)) {
 		obj["sourceSnapshotEncryptionKey"] = sourceSnapshotEncryptionKeyProp
 	}
+	sourceMachineImageProp, err := expandComputeDiskSourceMachineImage(d.Get("source_machine_image"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("source_machine_image"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceMachineImageProp)) && (ok || !reflect.DeepEqual(v, sourceMachineImageProp)) {
+		obj["sourceMachineImage"] = sourceMachineImageProp
+	}
+	sourceMachineImageDiskDeviceNameProp, err := expandComputeDiskSourceMachineImageDiskDeviceName(d.Get("source_machine_image_disk_device_name"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("source_machine_image_disk_device_name"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceMachineImageDiskDeviceNameProp)) && (ok || !reflect.DeepEqual(v, sourceMachineImageDiskDeviceNameProp)) {
+		obj["sourceMachineImageDiskDeviceName"] = sourceMachineImageDiskDeviceNameProp
+	}
+	sourceMachineImageEncryptionKeyProp, err := expandComputeDiskSourceMachineImageEncryptionKey(d.Get("source_machine_image_encryption_key"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("source_machine_image_encryption_key"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceMachineImageEncryptionKeyProp)) && (ok || !reflect.DeepEqual(v, sourceMachineImageEncryptionKeyProp)) {
+		obj["sourceMachineImageEncryptionKey"] = sourceMachineImageEncryptionKeyProp
+	}
 	sourceStorageObjectProp, err := expandComputeDiskSourceStorageObject(d.Get("source_storage_object"), d, config)
 	if err != nil {
 		return nil, err
@@ -848,6 +866,51 @@ func expandComputeDiskSourceSnapshotEncryptionKeySha256(v interface{}, d tpgreso
 }
 
 func expandComputeDiskSourceSnapshotEncryptionKeyKmsKeyServiceAccount(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeDiskSourceMachineImage(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeDiskSourceMachineImageDiskDeviceName(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeDiskSourceMachineImageEncryptionKey(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedKmsKeyName, err := expandComputeDiskSourceMachineImageEncryptionKeyKmsKeyName(original["kms_key_name"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedKmsKeyName); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["kmsKeyName"] = transformedKmsKeyName
+	}
+
+	transformedKmsKeyServiceAccount, err := expandComputeDiskSourceMachineImageEncryptionKeyKmsKeyServiceAccount(original["kms_key_service_account"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedKmsKeyServiceAccount); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["kmsKeyServiceAccount"] = transformedKmsKeyServiceAccount
+	}
+
+	return transformed, nil
+}
+
+func expandComputeDiskSourceMachineImageEncryptionKeyKmsKeyName(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeDiskSourceMachineImageEncryptionKeyKmsKeyServiceAccount(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
