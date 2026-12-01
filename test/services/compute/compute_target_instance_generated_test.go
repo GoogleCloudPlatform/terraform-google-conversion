@@ -28,6 +28,12 @@ func TestAccComputeTargetInstance(t *testing.T) {
 			Name: "TestAccComputeTargetInstance_targetInstanceBasicExample",
 		},
 		{
+			Name: "TestAccComputeTargetInstance_targetInstanceCustomNetworkExample",
+		},
+		{
+			Name: "TestAccComputeTargetInstance_targetInstanceWithSecurityPolicyExample",
+		},
+		{
 			Name: "TestAccComputeTargetInstance_withSecurityPolicy",
 		},
 	}

@@ -137,9 +137,11 @@ func (c *ComputeTargetInstanceCai2hclConverter) convertResourceData(asset caiass
 	utils.ParseUrlParamValuesFromAssetName(asset.Name, "//compute.googleapis.com/projects/{{project}}/zones/{{zone}}/targetInstances/{{name}}", outputFields, hclData)
 
 	hclData["name"] = flattenComputeTargetInstanceName(res["name"], d, config)
+	hclData["network"] = flattenComputeTargetInstanceNetwork(res["network"], d, config)
 	hclData["description"] = flattenComputeTargetInstanceDescription(res["description"], d, config)
 	hclData["instance"] = flattenComputeTargetInstanceInstance(res["instance"], d, config)
 	hclData["nat_policy"] = flattenComputeTargetInstanceNatPolicy(res["natPolicy"], d, config)
+	hclData["security_policy"] = flattenComputeTargetInstanceSecurityPolicy(res["securityPolicy"], d, config)
 	hclData["zone"] = flattenComputeTargetInstanceZone(res["zone"], d, config)
 
 	ctyVal, err := utils.MapToCtyValWithSchema(hclData, c.schema)
@@ -159,6 +161,16 @@ func flattenComputeTargetInstanceName(v interface{}, d *schema.ResourceData, con
 	transformed := v.(string)
 	if transformed == "" {
 		return "unknown"
+	}
+	return v
+}
+
+func flattenComputeTargetInstanceNetwork(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	if strVal, ok := v.(string); ok && strVal == "" {
+		return nil
 	}
 	return v
 }
@@ -185,6 +197,16 @@ func flattenComputeTargetInstanceInstance(v interface{}, d *schema.ResourceData,
 }
 
 func flattenComputeTargetInstanceNatPolicy(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
+}
+
+func flattenComputeTargetInstanceSecurityPolicy(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	if strVal, ok := v.(string); ok && strVal == "" {
+		return nil
+	}
 	return v
 }
 
