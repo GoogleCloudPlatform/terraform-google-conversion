@@ -106,6 +106,12 @@ resource, this field is visible only if it has a non-empty value.`,
 				ForceNew:    true,
 				Description: `An optional description of this resource.`,
 			},
+			"guest_flush": {
+				Type:        schema.TypeBool,
+				Optional:    true,
+				ForceNew:    true,
+				Description: `Whether to attempt an application consistent snapshot by informing the OS to prepare for the snapshot process.`,
+			},
 			"labels": {
 				Type:     schema.TypeMap,
 				Optional: true,

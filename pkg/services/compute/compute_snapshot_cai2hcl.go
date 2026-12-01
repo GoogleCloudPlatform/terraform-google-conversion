@@ -158,6 +158,7 @@ func (c *ComputeSnapshotCai2hclConverter) convertResourceData(asset caiasset.Ass
 	hclData["description"] = flattenComputeSnapshotDescription(res["description"], d, config)
 	hclData["storage_locations"] = flattenComputeSnapshotStorageLocations(res["storageLocations"], d, config)
 	hclData["labels"] = flattenComputeSnapshotLabels(res["labels"], d, config)
+	hclData["guest_flush"] = flattenComputeSnapshotGuestFlush(res["guestFlush"], d, config)
 	hclData["snapshot_type"] = flattenComputeSnapshotSnapshotType(res["snapshotType"], d, config)
 	hclData["params"] = flattenComputeSnapshotParams(res["params"], d, config)
 	hclData["zone"] = flattenComputeSnapshotZone(res["zone"], d, config)
@@ -233,6 +234,10 @@ func flattenComputeSnapshotStorageLocations(v interface{}, d *schema.ResourceDat
 
 func flattenComputeSnapshotLabels(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return tgcresource.RemoveTerraformAttributionLabel(v)
+}
+
+func flattenComputeSnapshotGuestFlush(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
 }
 
 func flattenComputeSnapshotSnapshotType(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
