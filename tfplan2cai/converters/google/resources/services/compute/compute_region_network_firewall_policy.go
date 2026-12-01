@@ -130,6 +130,12 @@ func GetComputeRegionNetworkFirewallPolicyApiObject(d tpgresource.TerraformResou
 	} else if v, ok := d.GetOkExists("policy_type"); !tpgresource.IsEmptyValue(reflect.ValueOf(policyTypeProp)) && (ok || !reflect.DeepEqual(v, policyTypeProp)) {
 		obj["policyType"] = policyTypeProp
 	}
+	policySourceProp, err := expandComputeRegionNetworkFirewallPolicyPolicySource(d.Get("policy_source"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("policy_source"); !tpgresource.IsEmptyValue(reflect.ValueOf(policySourceProp)) && (ok || !reflect.DeepEqual(v, policySourceProp)) {
+		obj["policySource"] = policySourceProp
+	}
 	fingerprintProp, err := expandComputeRegionNetworkFirewallPolicyFingerprint(d.Get("fingerprint"), d, config)
 	if err != nil {
 		return nil, err
@@ -149,6 +155,10 @@ func expandComputeRegionNetworkFirewallPolicyDescription(v interface{}, d tpgres
 }
 
 func expandComputeRegionNetworkFirewallPolicyPolicyType(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeRegionNetworkFirewallPolicyPolicySource(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 

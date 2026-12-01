@@ -86,6 +86,18 @@ func ResourceComputeRegionNetworkFirewallPolicy() *schema.Resource {
 				Optional:    true,
 				Description: `An optional description of this resource. Provide this property when you create the resource.`,
 			},
+			"policy_source": {
+				Type:         schema.TypeString,
+				Computed:     true,
+				Optional:     true,
+				ForceNew:     true,
+				ValidateFunc: verify.ValidateEnum([]string{"USER_DEFINED", "SYSTEM", ""}),
+				Description: `Indicates the source of this Firewall Policy. This field is optional on creation and defaults to 'USER_DEFINED'.
+The 'USER_DEFINED' value indicates a regular firewall policy.
+The 'SYSTEM' value indicates a system-level policy managed by an internal service like GKE.
+This 'SYSTEM' value is reserved for internal services and cannot be set by users during policy creation.
+Policies with a 'SYSTEM' source cannot be modified or deleted by users. Possible values: ["USER_DEFINED", "SYSTEM"]`,
+			},
 			"policy_type": {
 				Type:         schema.TypeString,
 				Computed:     true,
