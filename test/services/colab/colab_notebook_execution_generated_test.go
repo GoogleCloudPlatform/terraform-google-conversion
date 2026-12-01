@@ -63,6 +63,7 @@ func TestAccColabNotebookExecution(t *testing.T) {
 					"depends_on",
 					"dynamic",
 					"for_each",
+					"kernel_name",
 					"lifecycle",
 					"location",
 					"notebook_execution_job_id",

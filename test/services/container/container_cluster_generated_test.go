@@ -787,6 +787,8 @@ func TestAccContainerCluster(t *testing.T) {
 					"node_version",
 					"provider",
 					"remove_default_node_pool",
+					"rollback_safe_upgrade",
+					"rollback_safe_upgrade.control_plane_soak_duration",
 					"skip_node_pool_refresh",
 					"timeouts",
 				},
