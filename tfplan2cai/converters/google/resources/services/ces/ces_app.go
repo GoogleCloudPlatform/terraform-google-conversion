@@ -407,6 +407,13 @@ func expandCESAppAudioProcessingConfigCustomVoiceSamples(v interface{}, d tpgres
 			transformed["voiceInstruction"] = transformedVoiceInstruction
 		}
 
+		transformedVoiceInstructionMode, err := expandCESAppAudioProcessingConfigCustomVoiceSamplesVoiceInstructionMode(original["voice_instruction_mode"], d, config)
+		if err != nil {
+			return nil, err
+		} else if val := reflect.ValueOf(transformedVoiceInstructionMode); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+			transformed["voiceInstructionMode"] = transformedVoiceInstructionMode
+		}
+
 		transformedVoiceSampleGcsUri, err := expandCESAppAudioProcessingConfigCustomVoiceSamplesVoiceSampleGcsUri(original["voice_sample_gcs_uri"], d, config)
 		if err != nil {
 			return nil, err
@@ -432,6 +439,10 @@ func expandCESAppAudioProcessingConfigCustomVoiceSamplesPreviewText(v interface{
 }
 
 func expandCESAppAudioProcessingConfigCustomVoiceSamplesVoiceInstruction(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandCESAppAudioProcessingConfigCustomVoiceSamplesVoiceInstructionMode(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
