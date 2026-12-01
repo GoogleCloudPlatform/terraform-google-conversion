@@ -50,6 +50,9 @@ func TestAccComputeBackendService(t *testing.T) {
 			Name: "TestAccComputeBackendService_backendServiceCacheBypassCacheOnRequestHeadersExample",
 		},
 		{
+			Name: "TestAccComputeBackendService_backendServiceInFlightExample",
+		},
+		{
 			Name: "TestAccComputeBackendService_backendServiceExternalManagedExample",
 		},
 		{
