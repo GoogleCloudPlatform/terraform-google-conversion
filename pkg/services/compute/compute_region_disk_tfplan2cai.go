@@ -135,6 +135,24 @@ func GetComputeRegionDiskCaiObject(d tpgresource.TerraformResourceData, config *
 	} else if v, ok := d.GetOkExists("source_snapshot_encryption_key"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceSnapshotEncryptionKeyProp)) && (ok || !reflect.DeepEqual(v, sourceSnapshotEncryptionKeyProp)) {
 		obj["sourceSnapshotEncryptionKey"] = sourceSnapshotEncryptionKeyProp
 	}
+	sourceMachineImageProp, err := expandComputeRegionDiskSourceMachineImage(d.Get("source_machine_image"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("source_machine_image"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceMachineImageProp)) && (ok || !reflect.DeepEqual(v, sourceMachineImageProp)) {
+		obj["sourceMachineImage"] = sourceMachineImageProp
+	}
+	sourceMachineImageDiskDeviceNameProp, err := expandComputeRegionDiskSourceMachineImageDiskDeviceName(d.Get("source_machine_image_disk_device_name"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("source_machine_image_disk_device_name"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceMachineImageDiskDeviceNameProp)) && (ok || !reflect.DeepEqual(v, sourceMachineImageDiskDeviceNameProp)) {
+		obj["sourceMachineImageDiskDeviceName"] = sourceMachineImageDiskDeviceNameProp
+	}
+	sourceMachineImageEncryptionKeyProp, err := expandComputeRegionDiskSourceMachineImageEncryptionKey(d.Get("source_machine_image_encryption_key"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("source_machine_image_encryption_key"); !tpgresource.IsEmptyValue(reflect.ValueOf(sourceMachineImageEncryptionKeyProp)) && (ok || !reflect.DeepEqual(v, sourceMachineImageEncryptionKeyProp)) {
+		obj["sourceMachineImageEncryptionKey"] = sourceMachineImageEncryptionKeyProp
+	}
 	labelFingerprintProp, err := expandComputeRegionDiskLabelFingerprint(d.Get("label_fingerprint"), d, config)
 	if err != nil {
 		return nil, err
@@ -436,6 +454,51 @@ func expandComputeRegionDiskSourceSnapshotEncryptionKeyRawKey(v interface{}, d t
 }
 
 func expandComputeRegionDiskSourceSnapshotEncryptionKeyKmsKeyName(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeRegionDiskSourceMachineImage(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeRegionDiskSourceMachineImageDiskDeviceName(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeRegionDiskSourceMachineImageEncryptionKey(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedKmsKeyName, err := expandComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyName(original["kms_key_name"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedKmsKeyName); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["kmsKeyName"] = transformedKmsKeyName
+	}
+
+	transformedKmsKeyServiceAccount, err := expandComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyServiceAccount(original["kms_key_service_account"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedKmsKeyServiceAccount); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["kmsKeyServiceAccount"] = transformedKmsKeyServiceAccount
+	}
+
+	return transformed, nil
+}
+
+func expandComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyName(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyServiceAccount(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 

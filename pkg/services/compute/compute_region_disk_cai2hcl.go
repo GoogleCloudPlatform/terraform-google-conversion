@@ -143,12 +143,15 @@ func (c *ComputeRegionDiskCai2hclConverter) convertResourceData(asset caiasset.A
 		return nil, nil
 	}
 
-	outputFields := map[string]struct{}{"creation_timestamp": struct{}{}, "disk_id": struct{}{}, "effective_labels": struct{}{}, "label_fingerprint": struct{}{}, "last_attach_timestamp": struct{}{}, "last_detach_timestamp": struct{}{}, "source_disk_id": struct{}{}, "source_image_id": struct{}{}, "source_snapshot_id": struct{}{}, "terraform_labels": struct{}{}, "users": struct{}{}}
+	outputFields := map[string]struct{}{"creation_timestamp": struct{}{}, "disk_id": struct{}{}, "effective_labels": struct{}{}, "label_fingerprint": struct{}{}, "last_attach_timestamp": struct{}{}, "last_detach_timestamp": struct{}{}, "source_disk_id": struct{}{}, "source_image_id": struct{}{}, "source_machine_image_id": struct{}{}, "source_snapshot_id": struct{}{}, "terraform_labels": struct{}{}, "users": struct{}{}}
 	utils.ParseUrlParamValuesFromAssetName(asset.Name, "//compute.googleapis.com/projects/{{project}}/regions/{{region}}/disks/{{name}}", outputFields, hclData)
 
 	hclData["disk_encryption_key"] = flattenComputeRegionDiskDiskEncryptionKey(res["diskEncryptionKey"], d, config)
 	hclData["source_image_encryption_key"] = flattenComputeRegionDiskSourceImageEncryptionKey(res["sourceImageEncryptionKey"], d, config)
 	hclData["source_snapshot_encryption_key"] = flattenComputeRegionDiskSourceSnapshotEncryptionKey(res["sourceSnapshotEncryptionKey"], d, config)
+	hclData["source_machine_image"] = flattenComputeRegionDiskSourceMachineImage(res["sourceMachineImage"], d, config)
+	hclData["source_machine_image_disk_device_name"] = flattenComputeRegionDiskSourceMachineImageDiskDeviceName(res["sourceMachineImageDiskDeviceName"], d, config)
+	hclData["source_machine_image_encryption_key"] = flattenComputeRegionDiskSourceMachineImageEncryptionKey(res["sourceMachineImageEncryptionKey"], d, config)
 	hclData["description"] = flattenComputeRegionDiskDescription(res["description"], d, config)
 	hclData["labels"] = flattenComputeRegionDiskLabels(res["labels"], d, config)
 	hclData["name"] = flattenComputeRegionDiskName(res["name"], d, config)
@@ -312,6 +315,62 @@ func flattenComputeRegionDiskSourceSnapshotEncryptionKeyRawKey(v interface{}, d 
 }
 
 func flattenComputeRegionDiskSourceSnapshotEncryptionKeyKmsKeyName(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	if strVal, ok := v.(string); ok && strVal == "" {
+		return nil
+	}
+	return v
+}
+
+func flattenComputeRegionDiskSourceMachineImage(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	if strVal, ok := v.(string); ok && strVal == "" {
+		return nil
+	}
+	return v
+}
+
+func flattenComputeRegionDiskSourceMachineImageDiskDeviceName(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	if strVal, ok := v.(string); ok && strVal == "" {
+		return nil
+	}
+	return v
+}
+
+func flattenComputeRegionDiskSourceMachineImageEncryptionKey(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	original := v.(map[string]interface{})
+	transformed := make(map[string]interface{})
+	transformed["kms_key_name"] =
+		flattenComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyName(original["kmsKeyName"], d, config)
+	transformed["kms_key_service_account"] =
+		flattenComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyServiceAccount(original["kmsKeyServiceAccount"], d, config)
+	if tgcresource.AllValuesAreNil(transformed) {
+		return nil
+	}
+	return []interface{}{transformed}
+}
+
+func flattenComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyName(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	if strVal, ok := v.(string); ok && strVal == "" {
+		return nil
+	}
+	return v
+}
+
+func flattenComputeRegionDiskSourceMachineImageEncryptionKeyKmsKeyServiceAccount(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	if v == nil {
 		return nil
 	}
