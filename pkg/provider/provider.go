@@ -1070,6 +1070,11 @@ func Provider() *schema.Provider {
 				Optional:     true,
 				ValidateFunc: ValidateCustomEndpoint,
 			},
+			"tpu_v2_custom_endpoint": &schema.Schema{
+				Type:         schema.TypeString,
+				Optional:     true,
+				ValidateFunc: ValidateCustomEndpoint,
+			},
 			"transcoder_custom_endpoint": &schema.Schema{
 				Type:         schema.TypeString,
 				Optional:     true,
