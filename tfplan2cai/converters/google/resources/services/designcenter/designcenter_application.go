@@ -160,6 +160,12 @@ func GetDesignCenterApplicationApiObject(d tpgresource.TerraformResourceData, co
 	} else if v, ok := d.GetOkExists("attributes"); !tpgresource.IsEmptyValue(reflect.ValueOf(attributesProp)) && (ok || !reflect.DeepEqual(v, attributesProp)) {
 		obj["attributes"] = attributesProp
 	}
+	importExistingResourcesProp, err := expandDesignCenterApplicationImportExistingResources(d.Get("import_existing_resources"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("import_existing_resources"); !tpgresource.IsEmptyValue(reflect.ValueOf(importExistingResourcesProp)) && (ok || !reflect.DeepEqual(v, importExistingResourcesProp)) {
+		obj["importExistingResources"] = importExistingResourcesProp
+	}
 	deploymentRegionProp, err := expandDesignCenterApplicationDeploymentRegion(d.Get("deployment_region"), d, config)
 	if err != nil {
 		return nil, err
@@ -195,6 +201,12 @@ func GetDesignCenterApplicationApiObject(d tpgresource.TerraformResourceData, co
 		return nil, err
 	} else if v, ok := d.GetOkExists("roles_apis_config"); !tpgresource.IsEmptyValue(reflect.ValueOf(rolesApisConfigProp)) && (ok || !reflect.DeepEqual(v, rolesApisConfigProp)) {
 		obj["rolesApisConfig"] = rolesApisConfigProp
+	}
+	iacEngineConfigProp, err := expandDesignCenterApplicationIacEngineConfig(d.Get("iac_engine_config"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("iac_engine_config"); !tpgresource.IsEmptyValue(reflect.ValueOf(iacEngineConfigProp)) && (ok || !reflect.DeepEqual(v, iacEngineConfigProp)) {
+		obj["iacEngineConfig"] = iacEngineConfigProp
 	}
 
 	return obj, nil
@@ -536,6 +548,13 @@ func expandDesignCenterApplicationAttributesDeveloperOwners(v interface{}, d tpg
 			transformed["email"] = transformedEmail
 		}
 
+		transformedChannel, err := expandDesignCenterApplicationAttributesDeveloperOwnersChannel(original["channel"], d, config)
+		if err != nil {
+			return nil, err
+		} else if val := reflect.ValueOf(transformedChannel); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+			transformed["channel"] = transformedChannel
+		}
+
 		req = append(req, transformed)
 	}
 	return req, nil
@@ -546,6 +565,32 @@ func expandDesignCenterApplicationAttributesDeveloperOwnersDisplayName(v interfa
 }
 
 func expandDesignCenterApplicationAttributesDeveloperOwnersEmail(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDesignCenterApplicationAttributesDeveloperOwnersChannel(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedUri, err := expandDesignCenterApplicationAttributesDeveloperOwnersChannelUri(original["uri"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedUri); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["uri"] = transformedUri
+	}
+
+	return transformed, nil
+}
+
+func expandDesignCenterApplicationAttributesDeveloperOwnersChannelUri(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
@@ -576,6 +621,13 @@ func expandDesignCenterApplicationAttributesOperatorOwners(v interface{}, d tpgr
 			transformed["email"] = transformedEmail
 		}
 
+		transformedChannel, err := expandDesignCenterApplicationAttributesOperatorOwnersChannel(original["channel"], d, config)
+		if err != nil {
+			return nil, err
+		} else if val := reflect.ValueOf(transformedChannel); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+			transformed["channel"] = transformedChannel
+		}
+
 		req = append(req, transformed)
 	}
 	return req, nil
@@ -586,6 +638,32 @@ func expandDesignCenterApplicationAttributesOperatorOwnersDisplayName(v interfac
 }
 
 func expandDesignCenterApplicationAttributesOperatorOwnersEmail(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDesignCenterApplicationAttributesOperatorOwnersChannel(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedUri, err := expandDesignCenterApplicationAttributesOperatorOwnersChannelUri(original["uri"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedUri); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["uri"] = transformedUri
+	}
+
+	return transformed, nil
+}
+
+func expandDesignCenterApplicationAttributesOperatorOwnersChannelUri(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
@@ -616,6 +694,13 @@ func expandDesignCenterApplicationAttributesBusinessOwners(v interface{}, d tpgr
 			transformed["email"] = transformedEmail
 		}
 
+		transformedChannel, err := expandDesignCenterApplicationAttributesBusinessOwnersChannel(original["channel"], d, config)
+		if err != nil {
+			return nil, err
+		} else if val := reflect.ValueOf(transformedChannel); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+			transformed["channel"] = transformedChannel
+		}
+
 		req = append(req, transformed)
 	}
 	return req, nil
@@ -626,6 +711,36 @@ func expandDesignCenterApplicationAttributesBusinessOwnersDisplayName(v interfac
 }
 
 func expandDesignCenterApplicationAttributesBusinessOwnersEmail(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDesignCenterApplicationAttributesBusinessOwnersChannel(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedUri, err := expandDesignCenterApplicationAttributesBusinessOwnersChannelUri(original["uri"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedUri); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["uri"] = transformedUri
+	}
+
+	return transformed, nil
+}
+
+func expandDesignCenterApplicationAttributesBusinessOwnersChannelUri(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDesignCenterApplicationImportExistingResources(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
@@ -1010,5 +1125,42 @@ func expandDesignCenterApplicationRolesApisConfigApisApi(v interface{}, d tpgres
 }
 
 func expandDesignCenterApplicationRolesApisConfigApisSystemProvided(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDesignCenterApplicationIacEngineConfig(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedEngine, err := expandDesignCenterApplicationIacEngineConfigEngine(original["engine"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedEngine); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["engine"] = transformedEngine
+	}
+
+	transformedVersionConstraint, err := expandDesignCenterApplicationIacEngineConfigVersionConstraint(original["version_constraint"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedVersionConstraint); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["versionConstraint"] = transformedVersionConstraint
+	}
+
+	return transformed, nil
+}
+
+func expandDesignCenterApplicationIacEngineConfigEngine(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDesignCenterApplicationIacEngineConfigVersionConstraint(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
