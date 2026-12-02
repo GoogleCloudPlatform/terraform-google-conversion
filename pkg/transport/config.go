@@ -520,6 +520,7 @@ func (c *Config) GetCredentials(clientScopes []string, initialCredentialsOnly bo
 			return nil, fmt.Errorf("error unmarshaling credentials: %s", err)
 		}
 
+		configuredUniverseDomain := c.UniverseDomain
 		if content["universe_domain"] != nil {
 			c.UniverseDomain = content["universe_domain"].(string)
 		} else {
@@ -543,7 +544,9 @@ func (c *Config) GetCredentials(clientScopes []string, initialCredentialsOnly bo
 				Credentials:     jsonCreds,
 			}
 
-			if c.UniverseDomain != "" && c.UniverseDomain != "googleapis.com" {
+			if configuredUniverseDomain != "" {
+				impersonateOpts.UniverseDomain = configuredUniverseDomain
+			} else if c.UniverseDomain != "" {
 				impersonateOpts.UniverseDomain = c.UniverseDomain
 			}
 
@@ -552,11 +555,7 @@ func (c *Config) GetCredentials(clientScopes []string, initialCredentialsOnly bo
 				return nil, fmt.Errorf("error loading credentials: %s", err)
 			}
 
-			creds := oauth2adapt.Oauth2CredentialsFromAuthCredentials(authCred)
-			if err != nil {
-				return nil, fmt.Errorf("error loading credentials: %s", err)
-			}
-			return creds, nil
+			return oauth2adapt.Oauth2CredentialsFromAuthCredentials(authCred), nil
 		}
 
 		if c.UniverseDomain != "" && c.UniverseDomain != "googleapis.com" {
@@ -596,7 +595,7 @@ func (c *Config) GetCredentials(clientScopes []string, initialCredentialsOnly bo
 			Credentials:     defaultCreds,
 		}
 
-		if c.UniverseDomain != "" && c.UniverseDomain != "googleapis.com" {
+		if c.UniverseDomain != "" {
 			impersonateOpts.UniverseDomain = c.UniverseDomain
 		}
 
@@ -605,11 +604,7 @@ func (c *Config) GetCredentials(clientScopes []string, initialCredentialsOnly bo
 			return nil, fmt.Errorf("error loading credentials: %s", err)
 		}
 
-		creds := oauth2adapt.Oauth2CredentialsFromAuthCredentials(authCred)
-		if err != nil {
-			return nil, fmt.Errorf("error loading credentials: %s", err)
-		}
-		return creds, nil
+		creds = oauth2adapt.Oauth2CredentialsFromAuthCredentials(authCred)
 	} else {
 		log.Printf("[INFO] Authenticating using DefaultClient...")
 		log.Printf("[INFO]   -- Scopes: %s", clientScopes)
@@ -649,7 +644,7 @@ func (c *Config) GetCredentials(clientScopes []string, initialCredentialsOnly bo
 			c.UniverseDomain = ""
 		}
 	} else {
-		// creds.GetUniverseDomain may retrieve a domain from the metadata server
+		// creds.GetUniverseDomain may retrieve a domain from impersonated credentials or the metadata server
 		ud, err := creds.GetUniverseDomain()
 		if err != nil {
 			log.Printf("[WARN] Error retrieving universe domain: %s", err)
