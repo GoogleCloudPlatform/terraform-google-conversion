@@ -151,6 +151,13 @@ Specifically, the name must be 1-63 characters long and match the regular expres
 							ValidateFunc: verify.ValidateEnum([]string{"NORMAL", "VERBOSE", ""}),
 							Description:  `Logging level. Supported values include: "NORMAL", "VERBOSE". Possible values: ["NORMAL", "VERBOSE"]`,
 						},
+						"request_body_inspection_size": {
+							Type:         schema.TypeString,
+							Optional:     true,
+							ValidateFunc: verify.ValidateEnum([]string{"8KB", "16KB", "32KB", "48KB", "64KB", ""}),
+							Description: `The maximum request size chosen by the customer with Waf enabled. Values supported are "8KB", "16KB, "32KB", "48KB" and "64KB".
+Values are case insensitive. Possible values: ["8KB", "16KB", "32KB", "48KB", "64KB"]`,
+						},
 						"user_ip_request_headers": {
 							Type:        schema.TypeSet,
 							Optional:    true,
