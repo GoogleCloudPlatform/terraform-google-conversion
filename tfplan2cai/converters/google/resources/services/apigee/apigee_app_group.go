@@ -148,6 +148,12 @@ func GetApigeeAppGroupApiObject(d tpgresource.TerraformResourceData, config *tra
 	} else if v, ok := d.GetOkExists("attributes"); !tpgresource.IsEmptyValue(reflect.ValueOf(attributesProp)) && (ok || !reflect.DeepEqual(v, attributesProp)) {
 		obj["attributes"] = attributesProp
 	}
+	emailProp, err := expandApigeeAppGroupEmail(d.Get("email"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("email"); !tpgresource.IsEmptyValue(reflect.ValueOf(emailProp)) && (ok || !reflect.DeepEqual(v, emailProp)) {
+		obj["email"] = emailProp
+	}
 
 	return obj, nil
 }
@@ -209,5 +215,9 @@ func expandApigeeAppGroupAttributesName(v interface{}, d tpgresource.TerraformRe
 }
 
 func expandApigeeAppGroupAttributesValue(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandApigeeAppGroupEmail(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
