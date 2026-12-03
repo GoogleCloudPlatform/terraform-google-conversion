@@ -346,6 +346,9 @@ func TestAccContainerCluster(t *testing.T) {
 			Name: "TestAccContainerCluster_stackType_withSingleStack",
 		},
 		{
+			Name: "TestAccContainerCluster_stackType_withIPV6Only",
+		},
+		{
 			Name: "TestAccContainerCluster_with_PodCIDROverprovisionDisabled",
 		},
 		{
