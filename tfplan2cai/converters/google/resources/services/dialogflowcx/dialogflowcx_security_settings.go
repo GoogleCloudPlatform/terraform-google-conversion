@@ -240,6 +240,13 @@ func expandDialogflowCXSecuritySettingsAudioExportSettings(v interface{}, d tpgr
 		transformed["audioFormat"] = transformedAudioFormat
 	}
 
+	transformedStoreTtsAudio, err := expandDialogflowCXSecuritySettingsAudioExportSettingsStoreTtsAudio(original["store_tts_audio"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedStoreTtsAudio); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["storeTtsAudio"] = transformedStoreTtsAudio
+	}
+
 	return transformed, nil
 }
 
@@ -256,6 +263,10 @@ func expandDialogflowCXSecuritySettingsAudioExportSettingsEnableAudioRedaction(v
 }
 
 func expandDialogflowCXSecuritySettingsAudioExportSettingsAudioFormat(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDialogflowCXSecuritySettingsAudioExportSettingsStoreTtsAudio(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
