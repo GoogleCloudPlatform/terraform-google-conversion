@@ -233,15 +233,54 @@ The name must meet the following requirements:
 					Schema: map[string]*schema.Schema{
 						"cache_config": {
 							Type:        schema.TypeList,
+							Computed:    true,
 							Optional:    true,
 							Description: `Optional. Configuration of the cache volume.`,
 							MaxItems:    1,
 							Elem: &schema.Resource{
 								Schema: map[string]*schema.Schema{
+									"cache_pre_populate": {
+										Type:     schema.TypeList,
+										Computed: true,
+										Optional: true,
+										Description: `Pre-populate cache volume with data from the origin volume.
+This field is not supported during volume creation and can only be set on update once the cache volume is peered.`,
+										MaxItems: 1,
+										Elem: &schema.Resource{
+											Schema: map[string]*schema.Schema{
+												"exclude_path_list": {
+													Type:        schema.TypeList,
+													Optional:    true,
+													Description: `List of directory-paths to be excluded for pre-population for the FlexCache volume.`,
+													Elem: &schema.Schema{
+														Type: schema.TypeString,
+													},
+												},
+												"path_list": {
+													Type:        schema.TypeList,
+													Optional:    true,
+													Description: `List of directory-paths to be pre-populated for the FlexCache volume.`,
+													Elem: &schema.Schema{
+														Type: schema.TypeString,
+													},
+												},
+												"recursion": {
+													Type:        schema.TypeBool,
+													Optional:    true,
+													Description: `Flag indicating whether the directories listed with the 'path_list' need to be recursively pre-populated.`,
+												},
+											},
+										},
+									},
 									"cifs_change_notify_enabled": {
 										Type:        schema.TypeBool,
 										Optional:    true,
 										Description: `Optional. Flag indicating whether a CIFS change notification is enabled for the FlexCache volume.`,
+									},
+									"writeback_enabled": {
+										Type:        schema.TypeBool,
+										Optional:    true,
+										Description: `Flag indicating whether writeback is enabled for the FlexCache volume.`,
 									},
 								},
 							},

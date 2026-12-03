@@ -1003,6 +1003,10 @@ func flattenNetappVolumeCacheParametersCacheConfig(v interface{}, d *schema.Reso
 	transformed := make(map[string]interface{})
 	transformed["cifs_change_notify_enabled"] =
 		flattenNetappVolumeCacheParametersCacheConfigCifsChangeNotifyEnabled(original["cifsChangeNotifyEnabled"], d, config)
+	transformed["writeback_enabled"] =
+		flattenNetappVolumeCacheParametersCacheConfigWritebackEnabled(original["writebackEnabled"], d, config)
+	transformed["cache_pre_populate"] =
+		flattenNetappVolumeCacheParametersCacheConfigCachePrePopulate(original["cachePrePopulate"], d, config)
 	if tgcresource.AllValuesAreNil(transformed) {
 		return nil
 	}
@@ -1010,6 +1014,40 @@ func flattenNetappVolumeCacheParametersCacheConfig(v interface{}, d *schema.Reso
 }
 
 func flattenNetappVolumeCacheParametersCacheConfigCifsChangeNotifyEnabled(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
+}
+
+func flattenNetappVolumeCacheParametersCacheConfigWritebackEnabled(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
+}
+
+func flattenNetappVolumeCacheParametersCacheConfigCachePrePopulate(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	original := v.(map[string]interface{})
+	transformed := make(map[string]interface{})
+	transformed["path_list"] =
+		flattenNetappVolumeCacheParametersCacheConfigCachePrePopulatePathList(original["pathList"], d, config)
+	transformed["exclude_path_list"] =
+		flattenNetappVolumeCacheParametersCacheConfigCachePrePopulateExcludePathList(original["excludePathList"], d, config)
+	transformed["recursion"] =
+		flattenNetappVolumeCacheParametersCacheConfigCachePrePopulateRecursion(original["recursion"], d, config)
+	if tgcresource.AllValuesAreNil(transformed) {
+		return nil
+	}
+	return []interface{}{transformed}
+}
+
+func flattenNetappVolumeCacheParametersCacheConfigCachePrePopulatePathList(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
+}
+
+func flattenNetappVolumeCacheParametersCacheConfigCachePrePopulateExcludePathList(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
+}
+
+func flattenNetappVolumeCacheParametersCacheConfigCachePrePopulateRecursion(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return v
 }
 
