@@ -1236,10 +1236,76 @@ func expandNetappVolumeCacheParametersCacheConfig(v interface{}, d tpgresource.T
 		transformed["cifsChangeNotifyEnabled"] = transformedCifsChangeNotifyEnabled
 	}
 
+	transformedWritebackEnabled, err := expandNetappVolumeCacheParametersCacheConfigWritebackEnabled(original["writeback_enabled"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["writebackEnabled"] = transformedWritebackEnabled
+	}
+
+	transformedCachePrePopulate, err := expandNetappVolumeCacheParametersCacheConfigCachePrePopulate(original["cache_pre_populate"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedCachePrePopulate); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["cachePrePopulate"] = transformedCachePrePopulate
+	}
+
 	return transformed, nil
 }
 
 func expandNetappVolumeCacheParametersCacheConfigCifsChangeNotifyEnabled(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetappVolumeCacheParametersCacheConfigWritebackEnabled(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetappVolumeCacheParametersCacheConfigCachePrePopulate(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedPathList, err := expandNetappVolumeCacheParametersCacheConfigCachePrePopulatePathList(original["path_list"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedPathList); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["pathList"] = transformedPathList
+	}
+
+	transformedExcludePathList, err := expandNetappVolumeCacheParametersCacheConfigCachePrePopulateExcludePathList(original["exclude_path_list"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedExcludePathList); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["excludePathList"] = transformedExcludePathList
+	}
+
+	transformedRecursion, err := expandNetappVolumeCacheParametersCacheConfigCachePrePopulateRecursion(original["recursion"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["recursion"] = transformedRecursion
+	}
+
+	return transformed, nil
+}
+
+func expandNetappVolumeCacheParametersCacheConfigCachePrePopulatePathList(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetappVolumeCacheParametersCacheConfigCachePrePopulateExcludePathList(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetappVolumeCacheParametersCacheConfigCachePrePopulateRecursion(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 

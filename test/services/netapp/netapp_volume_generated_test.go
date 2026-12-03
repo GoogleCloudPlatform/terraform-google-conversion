@@ -48,6 +48,9 @@ func TestAccNetappVolume(t *testing.T) {
 		{
 			Name: "TestAccNetappVolume_LargeCapacityScaleTypeConfig",
 		},
+		{
+			Name: "TestAccNetappVolume_cacheConfig_update",
+		},
 	}
 
 	for _, tt := range tests {
@@ -63,6 +66,7 @@ func TestAccNetappVolume(t *testing.T) {
 			test.BidirectionalConversion(
 				t,
 				[]string{
+					"cache_parameters.peer_ip_addresses",
 					"count",
 					"deletion_policy",
 					"deletion_protection",
