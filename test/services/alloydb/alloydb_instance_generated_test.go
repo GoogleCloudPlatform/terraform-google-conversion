@@ -89,6 +89,9 @@ func TestAccAlloydbInstance(t *testing.T) {
 			Name: "TestAccAlloydbInstance_networkConfigNoPublicIpNoDiff",
 		},
 		{
+			Name: "TestAccAlloydbInstance_expressPublicDns",
+		},
+		{
 			Name: "TestAccAlloydbInstance_secondaryInstanceUpdateMachineConfig",
 		},
 		{
