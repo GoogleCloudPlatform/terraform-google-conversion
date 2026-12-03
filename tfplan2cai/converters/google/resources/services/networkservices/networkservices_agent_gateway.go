@@ -51,6 +51,45 @@ import (
 )
 
 var (
+	agentGatewayRegionalResourceUriRegex = regexp.MustCompile(`^projects/([^/]+)/regions/([^/]+)/`)
+	agentGatewayGlobalResourceUriRegex   = regexp.MustCompile(`^projects/([^/]+)/global/`)
+	agentGatewayProjectPrefixRegex       = regexp.MustCompile(`^projects/[^/]+/`)
+	agentGatewayNumericProjectRegex      = regexp.MustCompile(`^projects/\d+/`)
+)
+
+func canonicalizeAgentGatewayResourceUri(uri string) string {
+	if idx := strings.Index(uri, "projects/"); idx != -1 {
+		uri = uri[idx:]
+	}
+	uri = agentGatewayRegionalResourceUriRegex.ReplaceAllString(uri, "projects/$1/locations/$2/")
+	uri = agentGatewayGlobalResourceUriRegex.ReplaceAllString(uri, "projects/$1/locations/global/")
+	return uri
+}
+
+func agentGatewaySelfManagedResourceUriHash(v interface{}) int {
+	uri, ok := v.(string)
+	if !ok {
+		return 0
+	}
+	canon := canonicalizeAgentGatewayResourceUri(uri)
+	canon = agentGatewayProjectPrefixRegex.ReplaceAllString(canon, "")
+	return tpgresource.Hashcode(canon)
+}
+
+func agentGatewaySelfManagedResourceUrisDiffSuppress(_, old, new string, _ *schema.ResourceData) bool {
+	oldCanon := canonicalizeAgentGatewayResourceUri(old)
+	newCanon := canonicalizeAgentGatewayResourceUri(new)
+	if oldCanon == newCanon {
+		return true
+	}
+	if agentGatewayNumericProjectRegex.MatchString(oldCanon) && agentGatewayNumericProjectRegex.MatchString(newCanon) {
+		return false
+	}
+	return tpgresource.ProjectNumberDiffSuppress("", oldCanon, newCanon, nil) ||
+		tpgresource.ProjectNumberDiffSuppress("", newCanon, oldCanon, nil)
+}
+
+var (
 	_ = bytes.Clone
 	_ = context.WithCancel
 	_ = base64.StdEncoding
@@ -233,10 +272,22 @@ func expandNetworkServicesAgentGatewaySelfManaged(v interface{}, d tpgresource.T
 		transformed["resourceUri"] = transformedResourceUri
 	}
 
+	transformedResourceUris, err := expandNetworkServicesAgentGatewaySelfManagedResourceUris(original["resource_uris"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedResourceUris); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["resourceUris"] = transformedResourceUris
+	}
+
 	return transformed, nil
 }
 
 func expandNetworkServicesAgentGatewaySelfManagedResourceUri(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesAgentGatewaySelfManagedResourceUris(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	v = v.(*schema.Set).List()
 	return v, nil
 }
 
