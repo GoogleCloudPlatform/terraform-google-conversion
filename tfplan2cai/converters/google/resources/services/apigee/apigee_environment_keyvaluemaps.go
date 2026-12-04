@@ -90,7 +90,7 @@ func ResourceConverterApigeeEnvironmentKeyvaluemaps() cai.ResourceConverter {
 }
 
 func GetApigeeEnvironmentKeyvaluemapsCaiObject(d tpgresource.TerraformResourceData, config *transport_tpg.Config) ([]cai.Asset, error) {
-	name, err := cai.AssetName(d, config, "//apigee.googleapis.com/{{env_id}}/keyvaluemaps/{{name}}/entries")
+	name, err := cai.AssetName(d, config, "//apigee.googleapis.com/{{env_id}}/keyvaluemaps/{{name}}")
 	if err != nil {
 		return []cai.Asset{}, err
 	}
@@ -118,10 +118,20 @@ func GetApigeeEnvironmentKeyvaluemapsApiObject(d tpgresource.TerraformResourceDa
 	} else if v, ok := d.GetOkExists("name"); !tpgresource.IsEmptyValue(reflect.ValueOf(nameProp)) && (ok || !reflect.DeepEqual(v, nameProp)) {
 		obj["name"] = nameProp
 	}
+	maskedValuesProp, err := expandApigeeEnvironmentKeyvaluemapsMaskedValues(d.Get("masked_values"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("masked_values"); ok || (v != nil && !reflect.DeepEqual(v, maskedValuesProp)) {
+		obj["maskedValues"] = maskedValuesProp
+	}
 
 	return obj, nil
 }
 
 func expandApigeeEnvironmentKeyvaluemapsName(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandApigeeEnvironmentKeyvaluemapsMaskedValues(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
