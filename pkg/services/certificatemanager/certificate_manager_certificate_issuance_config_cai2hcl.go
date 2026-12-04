@@ -141,6 +141,7 @@ func (c *CertificateManagerCertificateIssuanceConfigCai2hclConverter) convertRes
 	hclData["key_algorithm"] = flattenCertificateManagerCertificateIssuanceConfigKeyAlgorithm(res["keyAlgorithm"], d, config)
 	hclData["lifetime"] = flattenCertificateManagerCertificateIssuanceConfigLifetime(res["lifetime"], d, config)
 	hclData["labels"] = flattenCertificateManagerCertificateIssuanceConfigLabels(res["labels"], d, config)
+	hclData["tags"] = flattenCertificateManagerCertificateIssuanceConfigTags(res["tags"], d, config)
 	hclData["certificate_authority_config"] = flattenCertificateManagerCertificateIssuanceConfigCertificateAuthorityConfig(res["certificateAuthorityConfig"], d, config)
 
 	ctyVal, err := utils.MapToCtyValWithSchema(hclData, c.schema)
@@ -200,6 +201,10 @@ func flattenCertificateManagerCertificateIssuanceConfigLifetime(v interface{}, d
 
 func flattenCertificateManagerCertificateIssuanceConfigLabels(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return tgcresource.RemoveTerraformAttributionLabel(v)
+}
+
+func flattenCertificateManagerCertificateIssuanceConfigTags(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
 }
 
 func flattenCertificateManagerCertificateIssuanceConfigCertificateAuthorityConfig(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
