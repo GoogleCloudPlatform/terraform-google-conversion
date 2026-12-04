@@ -142,6 +142,12 @@ func GetDataformRepositoryReleaseConfigApiObject(d tpgresource.TerraformResource
 	} else if v, ok := d.GetOkExists("code_compilation_config"); !tpgresource.IsEmptyValue(reflect.ValueOf(codeCompilationConfigProp)) && (ok || !reflect.DeepEqual(v, codeCompilationConfigProp)) {
 		obj["codeCompilationConfig"] = codeCompilationConfigProp
 	}
+	releaseCompilationResultProp, err := expandDataformRepositoryReleaseConfigReleaseCompilationResult(d.Get("release_compilation_result"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("release_compilation_result"); !tpgresource.IsEmptyValue(reflect.ValueOf(releaseCompilationResultProp)) && (ok || !reflect.DeepEqual(v, releaseCompilationResultProp)) {
+		obj["releaseCompilationResult"] = releaseCompilationResultProp
+	}
 	disabledProp, err := expandDataformRepositoryReleaseConfigDisabled(d.Get("disabled"), d, config)
 	if err != nil {
 		return nil, err
@@ -236,6 +242,27 @@ func expandDataformRepositoryReleaseConfigCodeCompilationConfig(v interface{}, d
 		transformed["tablePrefix"] = transformedTablePrefix
 	}
 
+	transformedBuiltinAssertionNamePrefix, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigBuiltinAssertionNamePrefix(original["builtin_assertion_name_prefix"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedBuiltinAssertionNamePrefix); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["builtinAssertionNamePrefix"] = transformedBuiltinAssertionNamePrefix
+	}
+
+	transformedDefaultNotebookRuntimeOptions, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptions(original["default_notebook_runtime_options"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedDefaultNotebookRuntimeOptions); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["defaultNotebookRuntimeOptions"] = transformedDefaultNotebookRuntimeOptions
+	}
+
+	transformedPipelineConfig, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigPipelineConfig(original["pipeline_config"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedPipelineConfig); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["pipelineConfig"] = transformedPipelineConfig
+	}
+
 	return transformed, nil
 }
 
@@ -275,6 +302,121 @@ func expandDataformRepositoryReleaseConfigCodeCompilationConfigSchemaSuffix(v in
 }
 
 func expandDataformRepositoryReleaseConfigCodeCompilationConfigTablePrefix(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigBuiltinAssertionNamePrefix(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptions(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedGcsOutputBucket, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsGcsOutputBucket(original["gcs_output_bucket"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedGcsOutputBucket); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["gcsOutputBucket"] = transformedGcsOutputBucket
+	}
+
+	transformedAiPlatformNotebookRuntimeTemplate, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsAiPlatformNotebookRuntimeTemplate(original["ai_platform_notebook_runtime_template"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAiPlatformNotebookRuntimeTemplate); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["aiPlatformNotebookRuntimeTemplate"] = transformedAiPlatformNotebookRuntimeTemplate
+	}
+
+	transformedGcsRepositorySnapshotDestination, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsGcsRepositorySnapshotDestination(original["gcs_repository_snapshot_destination"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedGcsRepositorySnapshotDestination); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["gcsRepositorySnapshotDestination"] = transformedGcsRepositorySnapshotDestination
+	}
+
+	return transformed, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsGcsOutputBucket(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsAiPlatformNotebookRuntimeTemplate(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsGcsRepositorySnapshotDestination(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedRepositorySnapshotUri, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsGcsRepositorySnapshotDestinationRepositorySnapshotUri(original["repository_snapshot_uri"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRepositorySnapshotUri); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["repositorySnapshotUri"] = transformedRepositorySnapshotUri
+	}
+
+	return transformed, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigDefaultNotebookRuntimeOptionsGcsRepositorySnapshotDestinationRepositorySnapshotUri(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigPipelineConfig(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedPipelineType, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigPipelineConfigPipelineType(original["pipeline_type"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedPipelineType); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["pipelineType"] = transformedPipelineType
+	}
+
+	transformedPath, err := expandDataformRepositoryReleaseConfigCodeCompilationConfigPipelineConfigPath(original["path"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedPath); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["path"] = transformedPath
+	}
+
+	return transformed, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigPipelineConfigPipelineType(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigCodeCompilationConfigPipelineConfigPath(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDataformRepositoryReleaseConfigReleaseCompilationResult(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
