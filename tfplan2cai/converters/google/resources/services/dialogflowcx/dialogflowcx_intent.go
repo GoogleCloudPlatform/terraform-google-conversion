@@ -148,6 +148,12 @@ func GetDialogflowCXIntentApiObject(d tpgresource.TerraformResourceData, config 
 	} else if v, ok := d.GetOkExists("description"); !tpgresource.IsEmptyValue(reflect.ValueOf(descriptionProp)) && (ok || !reflect.DeepEqual(v, descriptionProp)) {
 		obj["description"] = descriptionProp
 	}
+	dtmfPatternProp, err := expandDialogflowCXIntentDtmfPattern(d.Get("dtmf_pattern"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("dtmf_pattern"); !tpgresource.IsEmptyValue(reflect.ValueOf(dtmfPatternProp)) && (ok || !reflect.DeepEqual(v, dtmfPatternProp)) {
+		obj["dtmfPattern"] = dtmfPatternProp
+	}
 	effectiveLabelsProp, err := expandDialogflowCXIntentEffectiveLabels(d.Get("effective_labels"), d, config)
 	if err != nil {
 		return nil, err
@@ -326,6 +332,10 @@ func expandDialogflowCXIntentIsFallback(v interface{}, d tpgresource.TerraformRe
 }
 
 func expandDialogflowCXIntentDescription(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDialogflowCXIntentDtmfPattern(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
