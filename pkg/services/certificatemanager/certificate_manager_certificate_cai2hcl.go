@@ -143,6 +143,7 @@ func (c *CertificateManagerCertificateCai2hclConverter) convertResourceData(asse
 
 	hclData["description"] = flattenCertificateManagerCertificateDescription(res["description"], d, config)
 	hclData["labels"] = flattenCertificateManagerCertificateLabels(res["labels"], d, config)
+	hclData["tags"] = flattenCertificateManagerCertificateTags(res["tags"], d, config)
 	hclData["scope"] = flattenCertificateManagerCertificateScope(res["scope"], d, config)
 	hclData["self_managed"] = flattenCertificateManagerCertificateSelfManaged(res["selfManaged"], d, config)
 	hclData["managed"] = flattenCertificateManagerCertificateManaged(res["managed"], d, config)
@@ -169,6 +170,10 @@ func flattenCertificateManagerCertificateDescription(v interface{}, d *schema.Re
 
 func flattenCertificateManagerCertificateLabels(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
 	return tgcresource.RemoveTerraformAttributionLabel(v)
+}
+
+func flattenCertificateManagerCertificateTags(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	return v
 }
 
 func flattenCertificateManagerCertificateScope(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
