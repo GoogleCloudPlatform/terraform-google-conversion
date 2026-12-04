@@ -208,6 +208,9 @@ func TestAccContainerCluster(t *testing.T) {
 			Name: "TestAccContainerCluster_withNodeConfigKubeletConfigSettingsInNodePool",
 		},
 		{
+			Name: "TestAccContainerCluster_withNodePoolKubeletContainerLogConfig",
+		},
+		{
 			Name: "TestAccContainerCluster_withInsecureKubeletReadonlyPortEnabledInNodePool",
 		},
 		{
