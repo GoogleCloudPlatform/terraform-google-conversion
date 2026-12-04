@@ -165,6 +165,13 @@ func expandManagedKafkaConnectorTaskRestartPolicy(v interface{}, d tpgresource.T
 		transformed["maximumBackoff"] = transformedMaximumBackoff
 	}
 
+	transformedTaskRetryDisabled, err := expandManagedKafkaConnectorTaskRestartPolicyTaskRetryDisabled(original["task_retry_disabled"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["taskRetryDisabled"] = transformedTaskRetryDisabled
+	}
+
 	return transformed, nil
 }
 
@@ -173,5 +180,9 @@ func expandManagedKafkaConnectorTaskRestartPolicyMinimumBackoff(v interface{}, d
 }
 
 func expandManagedKafkaConnectorTaskRestartPolicyMaximumBackoff(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandManagedKafkaConnectorTaskRestartPolicyTaskRetryDisabled(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
