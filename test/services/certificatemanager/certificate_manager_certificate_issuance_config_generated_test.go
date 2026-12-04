@@ -27,6 +27,9 @@ func TestAccCertificateManagerCertificateIssuanceConfig(t *testing.T) {
 		{
 			Name: "TestAccCertificateManagerCertificateIssuanceConfig_certificateManagerCertificateIssuanceConfigExample",
 		},
+		{
+			Name: "TestAccCertificateManagerCertificateIssuanceConfig_certificateManagerCertificateIssuanceConfigTagsExample",
+		},
 	}
 
 	for _, tt := range tests {
@@ -51,6 +54,7 @@ func TestAccCertificateManagerCertificateIssuanceConfig(t *testing.T) {
 					"location",
 					"name",
 					"provider",
+					"tags",
 					"timeouts",
 				},
 				"google_certificate_manager_certificate_issuance_config",
