@@ -133,7 +133,7 @@ func (c *PubsubSubscriptionCai2hclConverter) convertResourceData(asset caiasset.
 	}
 	hclData := make(map[string]interface{})
 
-	outputFields := map[string]struct{}{"effective_labels": struct{}{}, "terraform_labels": struct{}{}}
+	outputFields := map[string]struct{}{"detached": struct{}{}, "effective_labels": struct{}{}, "terraform_labels": struct{}{}}
 	utils.ParseUrlParamValuesFromAssetName(asset.Name, "//pubsub.googleapis.com/projects/{{project}}/subscriptions/{{name}}", outputFields, hclData)
 
 	hclData["name"] = flattenPubsubSubscriptionName(res["name"], d, config)
@@ -520,6 +520,8 @@ func flattenPubsubSubscriptionPushConfig(v interface{}, d *schema.ResourceData, 
 		flattenPubsubSubscriptionPushConfigAttributes(original["attributes"], d, config)
 	transformed["no_wrapper"] =
 		flattenPubsubSubscriptionPushConfigNoWrapper(original["noWrapper"], d, config)
+	transformed["pubsub_wrapper"] =
+		flattenPubsubSubscriptionPushConfigPubsubWrapper(original["pubsubWrapper"], d, config)
 	if tgcresource.AllValuesAreNil(transformed) {
 		return nil
 	}
@@ -592,6 +594,14 @@ func flattenPubsubSubscriptionPushConfigNoWrapper(v interface{}, d *schema.Resou
 		transformed["write_metadata"] = original["writeMetadata"]
 	}
 
+	return []interface{}{transformed}
+}
+
+func flattenPubsubSubscriptionPushConfigPubsubWrapper(v interface{}, d *schema.ResourceData, config *transport_tpg.Config) interface{} {
+	if v == nil {
+		return nil
+	}
+	transformed := make(map[string]interface{})
 	return []interface{}{transformed}
 }
 

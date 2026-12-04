@@ -28,6 +28,9 @@ func TestAccPubsubSubscription(t *testing.T) {
 			Name: "TestAccPubsubSubscription_pubsubSubscriptionPushExample",
 		},
 		{
+			Name: "TestAccPubsubSubscription_pubsubSubscriptionPushPubsubWrapperExample",
+		},
+		{
 			Name: "TestAccPubsubSubscription_pubsubSubscriptionPullExample",
 		},
 		{

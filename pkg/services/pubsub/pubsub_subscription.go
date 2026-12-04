@@ -743,6 +743,17 @@ Note: if not specified, the Push endpoint URL will be used.`,
 								},
 							},
 						},
+						"pubsub_wrapper": {
+							Type:     schema.TypeList,
+							Optional: true,
+							Description: `When set, the payload to the push endpoint is in the form of the JSON
+representation of a [PubsubMessage](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).`,
+							MaxItems: 1,
+							Elem: &schema.Resource{
+								Schema: map[string]*schema.Schema{},
+							},
+							ConflictsWith: []string{"push_config.0.no_wrapper"},
+						},
 					},
 				},
 				ConflictsWith: []string{"bigquery_config", "bigtable_config", "cloud_storage_config"},
@@ -797,6 +808,15 @@ time and modifying this field after creation will trigger recreation. To
 apply tags to an existing resource, see the 'google_tags_tag_value'
 resource.`,
 				Elem: &schema.Schema{Type: schema.TypeString},
+			},
+			"detached": {
+				Type:     schema.TypeBool,
+				Computed: true,
+				Description: `Indicates whether the subscription is detached from its topic. Detached
+subscriptions don't receive messages from their topic and don't retain any
+backlog. 'Pull' and 'StreamingPull' requests will return
+FAILED_PRECONDITION. If the subscription is a push subscription, pushes to
+the endpoint will not be made.`,
 			},
 			"effective_labels": {
 				Type:        schema.TypeMap,
