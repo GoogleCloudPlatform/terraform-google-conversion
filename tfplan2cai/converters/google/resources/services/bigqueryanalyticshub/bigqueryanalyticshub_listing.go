@@ -184,6 +184,12 @@ func GetBigqueryAnalyticsHubListingApiObject(d tpgresource.TerraformResourceData
 	} else if v, ok := d.GetOkExists("restricted_export_config"); !tpgresource.IsEmptyValue(reflect.ValueOf(restrictedExportConfigProp)) && (ok || !reflect.DeepEqual(v, restrictedExportConfigProp)) {
 		obj["restrictedExportConfig"] = restrictedExportConfigProp
 	}
+	storedProcedureConfigProp, err := expandBigqueryAnalyticsHubListingStoredProcedureConfig(d.Get("stored_procedure_config"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("stored_procedure_config"); !tpgresource.IsEmptyValue(reflect.ValueOf(storedProcedureConfigProp)) && (ok || !reflect.DeepEqual(v, storedProcedureConfigProp)) {
+		obj["storedProcedureConfig"] = storedProcedureConfigProp
+	}
 	logLinkedDatasetQueryUserEmailProp, err := expandBigqueryAnalyticsHubListingLogLinkedDatasetQueryUserEmail(d.Get("log_linked_dataset_query_user_email"), d, config)
 	if err != nil {
 		return nil, err
@@ -334,6 +340,13 @@ func expandBigqueryAnalyticsHubListingBigqueryDataset(v interface{}, d tpgresour
 		transformed["selectedResources"] = transformedSelectedResources
 	}
 
+	transformedRestrictedExportPolicy, err := expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicy(original["restricted_export_policy"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRestrictedExportPolicy); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["restrictedExportPolicy"] = transformedRestrictedExportPolicy
+	}
+
 	transformedReplicaLocations, err := expandBigqueryAnalyticsHubListingBigqueryDatasetReplicaLocations(original["replica_locations"], d, config)
 	if err != nil {
 		return nil, err
@@ -392,6 +405,54 @@ func expandBigqueryAnalyticsHubListingBigqueryDatasetSelectedResourcesTable(v in
 }
 
 func expandBigqueryAnalyticsHubListingBigqueryDatasetSelectedResourcesRoutine(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicy(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedEnabled, err := expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicyEnabled(original["enabled"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["enabled"] = transformedEnabled
+	}
+
+	transformedRestrictDirectTableAccess, err := expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicyRestrictDirectTableAccess(original["restrict_direct_table_access"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["restrictDirectTableAccess"] = transformedRestrictDirectTableAccess
+	}
+
+	transformedRestrictQueryResult, err := expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicyRestrictQueryResult(original["restrict_query_result"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRestrictQueryResult); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["restrictQueryResult"] = transformedRestrictQueryResult
+	}
+
+	return transformed, nil
+}
+
+func expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicyEnabled(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicyRestrictDirectTableAccess(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryAnalyticsHubListingBigqueryDatasetRestrictedExportPolicyRestrictQueryResult(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
@@ -534,6 +595,43 @@ func expandBigqueryAnalyticsHubListingRestrictedExportConfigRestrictDirectTableA
 }
 
 func expandBigqueryAnalyticsHubListingRestrictedExportConfigRestrictQueryResult(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryAnalyticsHubListingStoredProcedureConfig(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedEnabled, err := expandBigqueryAnalyticsHubListingStoredProcedureConfigEnabled(original["enabled"], d, config)
+	if err != nil {
+		return nil, err
+	} else {
+		transformed["enabled"] = transformedEnabled
+	}
+
+	transformedAllowedStoredProcedureTypes, err := expandBigqueryAnalyticsHubListingStoredProcedureConfigAllowedStoredProcedureTypes(original["allowed_stored_procedure_types"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAllowedStoredProcedureTypes); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["allowedStoredProcedureTypes"] = transformedAllowedStoredProcedureTypes
+	}
+
+	return transformed, nil
+}
+
+func expandBigqueryAnalyticsHubListingStoredProcedureConfigEnabled(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryAnalyticsHubListingStoredProcedureConfigAllowedStoredProcedureTypes(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
