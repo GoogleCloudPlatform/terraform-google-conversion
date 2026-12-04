@@ -112,6 +112,12 @@ func GetAgentRegistrySkillCaiObject(d tpgresource.TerraformResourceData, config 
 
 func GetAgentRegistrySkillApiObject(d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]interface{}, error) {
 	obj := make(map[string]interface{})
+	defaultRevisionProp, err := expandAgentRegistrySkillDefaultRevision(d.Get("default_revision"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("default_revision"); !tpgresource.IsEmptyValue(reflect.ValueOf(defaultRevisionProp)) && (ok || !reflect.DeepEqual(v, defaultRevisionProp)) {
+		obj["defaultRevision"] = defaultRevisionProp
+	}
 	descriptionProp, err := expandAgentRegistrySkillDescription(d.Get("description"), d, config)
 	if err != nil {
 		return nil, err
@@ -144,6 +150,10 @@ func GetAgentRegistrySkillApiObject(d tpgresource.TerraformResourceData, config 
 	}
 
 	return obj, nil
+}
+
+func expandAgentRegistrySkillDefaultRevision(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
 }
 
 func expandAgentRegistrySkillDescription(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
