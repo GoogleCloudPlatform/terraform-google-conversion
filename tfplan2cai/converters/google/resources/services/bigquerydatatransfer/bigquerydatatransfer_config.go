@@ -253,6 +253,18 @@ func GetBigqueryDataTransferConfigApiObject(d tpgresource.TerraformResourceData,
 	} else if v, ok := d.GetOkExists("param_config"); !tpgresource.IsEmptyValue(reflect.ValueOf(paramConfigProp)) && (ok || !reflect.DeepEqual(v, paramConfigProp)) {
 		obj["paramConfig"] = paramConfigProp
 	}
+	managedTableTypeProp, err := expandBigqueryDataTransferConfigManagedTableType(d.Get("managed_table_type"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("managed_table_type"); !tpgresource.IsEmptyValue(reflect.ValueOf(managedTableTypeProp)) && (ok || !reflect.DeepEqual(v, managedTableTypeProp)) {
+		obj["managedTableType"] = managedTableTypeProp
+	}
+	metadataDestinationProp, err := expandBigqueryDataTransferConfigMetadataDestination(d.Get("metadata_destination"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("metadata_destination"); !tpgresource.IsEmptyValue(reflect.ValueOf(metadataDestinationProp)) && (ok || !reflect.DeepEqual(v, metadataDestinationProp)) {
+		obj["metadataDestination"] = metadataDestinationProp
+	}
 
 	return resourceBigqueryDataTransferConfigEncoder(d, config, obj)
 }
@@ -583,5 +595,57 @@ func expandBigqueryDataTransferConfigParamConfig(v interface{}, d tpgresource.Te
 }
 
 func expandBigqueryDataTransferConfigParamConfigSecretManagerManagedParams(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryDataTransferConfigManagedTableType(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandBigqueryDataTransferConfigMetadataDestination(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedDataplexConfiguration, err := expandBigqueryDataTransferConfigMetadataDestinationDataplexConfiguration(original["dataplex_configuration"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedDataplexConfiguration); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["dataplexConfiguration"] = transformedDataplexConfiguration
+	}
+
+	return transformed, nil
+}
+
+func expandBigqueryDataTransferConfigMetadataDestinationDataplexConfiguration(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedEntryGroup, err := expandBigqueryDataTransferConfigMetadataDestinationDataplexConfigurationEntryGroup(original["entry_group"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedEntryGroup); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["entryGroup"] = transformedEntryGroup
+	}
+
+	return transformed, nil
+}
+
+func expandBigqueryDataTransferConfigMetadataDestinationDataplexConfigurationEntryGroup(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
