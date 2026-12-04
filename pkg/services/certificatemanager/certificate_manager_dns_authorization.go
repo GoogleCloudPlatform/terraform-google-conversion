@@ -114,6 +114,19 @@ Please refer to the field 'effective_labels' for all of the labels present on th
 				Description: `The Certificate Manager location. If not specified, "global" is used.`,
 				Default:     "global",
 			},
+			"tags": {
+				Type:     schema.TypeMap,
+				Optional: true,
+				ForceNew: true,
+				Description: `Input only. Resource manager tags bound to this resource.
+For example:
+'"123/environment" = "production"',
+'"123/costCenter" = "marketing"'.
+This field is only set at create time and modifying this field after creation
+will trigger recreation. To apply tags to an existing resource, see the
+'google_tags_tag_binding' resource.`,
+				Elem: &schema.Schema{Type: schema.TypeString},
+			},
 			"type": {
 				Type:         schema.TypeString,
 				Computed:     true,

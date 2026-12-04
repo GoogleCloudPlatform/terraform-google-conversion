@@ -31,6 +31,9 @@ func TestAccCertificateManagerDnsAuthorization(t *testing.T) {
 			Name: "TestAccCertificateManagerDnsAuthorization_certificateManagerDnsAuthorizationRegionalExample",
 		},
 		{
+			Name: "TestAccCertificateManagerDnsAuthorization_certificateManagerDnsAuthorizationTagsExample",
+		},
+		{
 			Name: "TestAccCertificateManagerDnsAuthorization_update",
 		},
 		{
@@ -60,6 +63,7 @@ func TestAccCertificateManagerDnsAuthorization(t *testing.T) {
 					"location",
 					"name",
 					"provider",
+					"tags",
 					"timeouts",
 				},
 				"google_certificate_manager_dns_authorization",
