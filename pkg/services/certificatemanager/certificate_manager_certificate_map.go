@@ -99,6 +99,17 @@ globally and match the pattern 'projects/*/locations/*/certificateMaps/*'.`,
 Please refer to the field 'effective_labels' for all of the labels present on the resource.`,
 				Elem: &schema.Schema{Type: schema.TypeString},
 			},
+			"tags": {
+				Type:     schema.TypeMap,
+				Optional: true,
+				ForceNew: true,
+				Description: `Input only. Tag keys/values directly bound to this resource, for example
+'{"123/environment" = "production", "123/costCenter" = "marketing"}'.
+This field is immutable and only set at create time; modifying this field
+after creation will trigger resource replacement. To apply tags to an
+existing resource, see the 'google_tags_tag_binding' resource.`,
+				Elem: &schema.Schema{Type: schema.TypeString},
+			},
 			"create_time": {
 				Type:     schema.TypeString,
 				Computed: true,
