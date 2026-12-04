@@ -251,6 +251,17 @@ Cannot be used with delete_after_duration.`,
 				ForceNew:    true,
 				Description: `An optional description of this resource.`,
 			},
+			"early_access_maintenance": {
+				Type:         schema.TypeString,
+				Computed:     true,
+				Optional:     true,
+				ValidateFunc: verify.ValidateEnum([]string{"NO_EARLY_ACCESS", "WAVE1", "WAVE2", ""}),
+				Description: `Indicates the early access maintenance for the reservation. If this field is
+absent or set to 'NO_EARLY_ACCESS', the reservation is not enrolled in early
+access maintenance and the standard notice applies.
+
+~> **Note:** Compute Engine only allows updating 'early_access_maintenance' in place on Hypercompute Cluster reservations ('deployment_type' set). On standard reservations ('deployment_type' unset), changing this field forces recreation of the reservation. To opt out after enrolling, set this field to 'NO_EARLY_ACCESS'. Possible values: ["NO_EARLY_ACCESS", "WAVE1", "WAVE2"]`,
+			},
 			"enable_emergent_maintenance": {
 				Type:     schema.TypeBool,
 				Optional: true,

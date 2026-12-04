@@ -51,6 +51,9 @@ func TestAccComputeReservation(t *testing.T) {
 		{
 			Name: "TestAccComputeReservation_enableEmergentMaintenance",
 		},
+		{
+			Name: "TestAccComputeReservation_earlyAccessMaintenance",
+		},
 	}
 
 	for _, tt := range tests {
@@ -72,6 +75,7 @@ func TestAccComputeReservation(t *testing.T) {
 					"deletion_protection",
 					"depends_on",
 					"dynamic",
+					"early_access_maintenance",
 					"enable_emergent_maintenance",
 					"for_each",
 					"lifecycle",

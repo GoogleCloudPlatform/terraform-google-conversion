@@ -165,6 +165,12 @@ func GetComputeReservationCaiObject(d tpgresource.TerraformResourceData, config 
 	} else if v, ok := d.GetOkExists("reservation_sharing_policy"); !tpgresource.IsEmptyValue(reflect.ValueOf(reservationSharingPolicyProp)) && (ok || !reflect.DeepEqual(v, reservationSharingPolicyProp)) {
 		obj["reservationSharingPolicy"] = reservationSharingPolicyProp
 	}
+	earlyAccessMaintenanceProp, err := expandComputeReservationEarlyAccessMaintenance(d.Get("early_access_maintenance"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("early_access_maintenance"); !tpgresource.IsEmptyValue(reflect.ValueOf(earlyAccessMaintenanceProp)) && (ok || !reflect.DeepEqual(v, earlyAccessMaintenanceProp)) {
+		obj["earlyAccessMaintenance"] = earlyAccessMaintenanceProp
+	}
 	enableEmergentMaintenanceProp, err := expandComputeReservationEnableEmergentMaintenance(d.Get("enable_emergent_maintenance"), d, config)
 	if err != nil {
 		return nil, err
@@ -500,6 +506,10 @@ func expandComputeReservationReservationSharingPolicy(v interface{}, d tpgresour
 }
 
 func expandComputeReservationReservationSharingPolicyServiceShareType(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandComputeReservationEarlyAccessMaintenance(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
