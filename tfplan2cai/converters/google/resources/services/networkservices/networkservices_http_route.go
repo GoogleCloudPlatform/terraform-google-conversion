@@ -603,6 +603,20 @@ func expandNetworkServicesHttpRouteRulesActionDestinations(v interface{}, d tpgr
 			transformed["weight"] = transformedWeight
 		}
 
+		transformedRequestHeaderModifier, err := expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifier(original["request_header_modifier"], d, config)
+		if err != nil {
+			return nil, err
+		} else if val := reflect.ValueOf(transformedRequestHeaderModifier); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+			transformed["requestHeaderModifier"] = transformedRequestHeaderModifier
+		}
+
+		transformedResponseHeaderModifier, err := expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifier(original["response_header_modifier"], d, config)
+		if err != nil {
+			return nil, err
+		} else if val := reflect.ValueOf(transformedResponseHeaderModifier); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+			transformed["responseHeaderModifier"] = transformedResponseHeaderModifier
+		}
+
 		req = append(req, transformed)
 	}
 	return req, nil
@@ -613,6 +627,130 @@ func expandNetworkServicesHttpRouteRulesActionDestinationsServiceName(v interfac
 }
 
 func expandNetworkServicesHttpRouteRulesActionDestinationsWeight(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifier(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedSet, err := expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifierSet(original["set"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedSet); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["set"] = transformedSet
+	}
+
+	transformedAdd, err := expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifierAdd(original["add"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAdd); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["add"] = transformedAdd
+	}
+
+	transformedRemove, err := expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifierRemove(original["remove"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRemove); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["remove"] = transformedRemove
+	}
+
+	return transformed, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifierSet(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifierAdd(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsRequestHeaderModifierRemove(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifier(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedSet, err := expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifierSet(original["set"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedSet); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["set"] = transformedSet
+	}
+
+	transformedAdd, err := expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifierAdd(original["add"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAdd); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["add"] = transformedAdd
+	}
+
+	transformedRemove, err := expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifierRemove(original["remove"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRemove); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["remove"] = transformedRemove
+	}
+
+	return transformed, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifierSet(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifierAdd(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionDestinationsResponseHeaderModifierRemove(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
@@ -1079,6 +1217,20 @@ func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestination(v i
 		transformed["weight"] = transformedWeight
 	}
 
+	transformedRequestHeaderModifier, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifier(original["request_header_modifier"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRequestHeaderModifier); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["requestHeaderModifier"] = transformedRequestHeaderModifier
+	}
+
+	transformedResponseHeaderModifier, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifier(original["response_header_modifier"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedResponseHeaderModifier); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["responseHeaderModifier"] = transformedResponseHeaderModifier
+	}
+
 	return transformed, nil
 }
 
@@ -1087,6 +1239,130 @@ func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationServ
 }
 
 func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationWeight(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifier(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedSet, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifierSet(original["set"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedSet); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["set"] = transformedSet
+	}
+
+	transformedAdd, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifierAdd(original["add"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAdd); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["add"] = transformedAdd
+	}
+
+	transformedRemove, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifierRemove(original["remove"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRemove); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["remove"] = transformedRemove
+	}
+
+	return transformed, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifierSet(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifierAdd(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationRequestHeaderModifierRemove(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifier(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedSet, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifierSet(original["set"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedSet); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["set"] = transformedSet
+	}
+
+	transformedAdd, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifierAdd(original["add"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedAdd); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["add"] = transformedAdd
+	}
+
+	transformedRemove, err := expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifierRemove(original["remove"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedRemove); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["remove"] = transformedRemove
+	}
+
+	return transformed, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifierSet(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifierAdd(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
+}
+
+func expandNetworkServicesHttpRouteRulesActionRequestMirrorPolicyDestinationResponseHeaderModifierRemove(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
