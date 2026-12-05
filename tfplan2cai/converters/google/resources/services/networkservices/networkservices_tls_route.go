@@ -142,6 +142,12 @@ func GetNetworkServicesTlsRouteApiObject(d tpgresource.TerraformResourceData, co
 	} else if v, ok := d.GetOkExists("rules"); ok || (v != nil && !reflect.DeepEqual(v, rulesProp)) {
 		obj["rules"] = rulesProp
 	}
+	effectiveLabelsProp, err := expandNetworkServicesTlsRouteEffectiveLabels(d.Get("effective_labels"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("effective_labels"); !tpgresource.IsEmptyValue(reflect.ValueOf(effectiveLabelsProp)) && (ok || !reflect.DeepEqual(v, effectiveLabelsProp)) {
+		obj["labels"] = effectiveLabelsProp
+	}
 
 	return obj, nil
 }
@@ -253,6 +259,13 @@ func expandNetworkServicesTlsRouteRulesAction(v interface{}, d tpgresource.Terra
 		transformed["destinations"] = transformedDestinations
 	}
 
+	transformedIdleTimeout, err := expandNetworkServicesTlsRouteRulesActionIdleTimeout(original["idle_timeout"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedIdleTimeout); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["idleTimeout"] = transformedIdleTimeout
+	}
+
 	return transformed, nil
 }
 
@@ -294,4 +307,19 @@ func expandNetworkServicesTlsRouteRulesActionDestinationsServiceName(v interface
 
 func expandNetworkServicesTlsRouteRulesActionDestinationsWeight(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
+}
+
+func expandNetworkServicesTlsRouteRulesActionIdleTimeout(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesTlsRouteEffectiveLabels(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (map[string]string, error) {
+	if v == nil {
+		return map[string]string{}, nil
+	}
+	m := make(map[string]string)
+	for k, val := range v.(map[string]interface{}) {
+		m[k] = val.(string)
+	}
+	return m, nil
 }
