@@ -124,6 +124,12 @@ func GetNetworkServicesMeshApiObject(d tpgresource.TerraformResourceData, config
 	} else if v, ok := d.GetOkExists("interception_port"); !tpgresource.IsEmptyValue(reflect.ValueOf(interceptionPortProp)) && (ok || !reflect.DeepEqual(v, interceptionPortProp)) {
 		obj["interceptionPort"] = interceptionPortProp
 	}
+	envoyHeadersProp, err := expandNetworkServicesMeshEnvoyHeaders(d.Get("envoy_headers"), d, config)
+	if err != nil {
+		return nil, err
+	} else if v, ok := d.GetOkExists("envoy_headers"); !tpgresource.IsEmptyValue(reflect.ValueOf(envoyHeadersProp)) && (ok || !reflect.DeepEqual(v, envoyHeadersProp)) {
+		obj["envoyHeaders"] = envoyHeadersProp
+	}
 	effectiveLabelsProp, err := expandNetworkServicesMeshEffectiveLabels(d.Get("effective_labels"), d, config)
 	if err != nil {
 		return nil, err
@@ -139,6 +145,10 @@ func expandNetworkServicesMeshDescription(v interface{}, d tpgresource.Terraform
 }
 
 func expandNetworkServicesMeshInterceptionPort(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandNetworkServicesMeshEnvoyHeaders(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
