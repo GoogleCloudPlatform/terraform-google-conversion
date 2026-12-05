@@ -245,6 +245,13 @@ func expandDiscoveryEngineAssistantCustomerPolicy(v interface{}, d tpgresource.T
 		transformed["modelArmorConfig"] = transformedModelArmorConfig
 	}
 
+	transformedDataProtectionPolicy, err := expandDiscoveryEngineAssistantCustomerPolicyDataProtectionPolicy(original["data_protection_policy"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedDataProtectionPolicy); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["dataProtectionPolicy"] = transformedDataProtectionPolicy
+	}
+
 	return transformed, nil
 }
 
@@ -344,6 +351,54 @@ func expandDiscoveryEngineAssistantCustomerPolicyModelArmorConfigResponseTemplat
 }
 
 func expandDiscoveryEngineAssistantCustomerPolicyModelArmorConfigFailureMode(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	return v, nil
+}
+
+func expandDiscoveryEngineAssistantCustomerPolicyDataProtectionPolicy(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedSensitiveDataProtectionPolicy, err := expandDiscoveryEngineAssistantCustomerPolicyDataProtectionPolicySensitiveDataProtectionPolicy(original["sensitive_data_protection_policy"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedSensitiveDataProtectionPolicy); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["sensitiveDataProtectionPolicy"] = transformedSensitiveDataProtectionPolicy
+	}
+
+	return transformed, nil
+}
+
+func expandDiscoveryEngineAssistantCustomerPolicyDataProtectionPolicySensitiveDataProtectionPolicy(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
+	if v == nil {
+		return nil, nil
+	}
+	l := v.([]interface{})
+	if len(l) == 0 || l[0] == nil {
+		return nil, nil
+	}
+	raw := l[0]
+	original := raw.(map[string]interface{})
+	transformed := make(map[string]interface{})
+
+	transformedPolicy, err := expandDiscoveryEngineAssistantCustomerPolicyDataProtectionPolicySensitiveDataProtectionPolicyPolicy(original["policy"], d, config)
+	if err != nil {
+		return nil, err
+	} else if val := reflect.ValueOf(transformedPolicy); val.IsValid() && !tpgresource.IsEmptyValue(val) {
+		transformed["policy"] = transformedPolicy
+	}
+
+	return transformed, nil
+}
+
+func expandDiscoveryEngineAssistantCustomerPolicyDataProtectionPolicySensitiveDataProtectionPolicyPolicy(v interface{}, d tpgresource.TerraformResourceData, config *transport_tpg.Config) (interface{}, error) {
 	return v, nil
 }
 
